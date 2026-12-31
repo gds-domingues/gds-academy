@@ -144,6 +144,33 @@ it("o leitor evita o título duplicado e salva a posição ao trocar de seção"
   expect(screen.getByRole("heading", { name: "Fim" })).toHaveFocus();
 });
 
+it("recupera seção removida, navega por posições reais e pagina notas sem duplicar", async () => {
+  vi.spyOn(api, "lessons_retrieve").mockResolvedValue({
+    title: "Aula", id: "abc", summary: "", position: 1, estimated_minutes: 5,
+    chapter_id: "c", reading: { position: 3, completed: false, revision: 1 },
+    images: [],
+    sections: [
+      { id: "a", position: 2, anchor: "a", title: "Parte A", body: "Texto inicial" },
+      { id: "b", position: 5, anchor: "b", title: "Parte B", body: "Texto final" },
+    ],
+  });
+  const item = { id: "n", text: "Minha nota", lesson: "abc", position: 2, created_at: "" };
+  vi.spyOn(api, "notes_list")
+    .mockResolvedValueOnce({ count: 2, next: "?page=2", previous: null, results: [item] })
+    .mockResolvedValueOnce({ count: 2, next: null, previous: null,
+      results: [item, { ...item, id: "old", text: "Nota antiga" }] });
+  const save = vi.spyOn(api, "reading_save")
+    .mockResolvedValue({ position: 5, completed: false, revision: 2 });
+  render(<Reader id="abc" anchor={null} />);
+  expect(await screen.findByText("Texto inicial")).toBeVisible();
+  fireEvent.click(screen.getByText("Carregar notas anteriores"));
+  expect(await screen.findByText("Nota antiga")).toBeVisible();
+  expect(screen.getAllByText("Minha nota")).toHaveLength(1);
+  fireEvent.click(screen.getByText("Próxima seção"));
+  expect(await screen.findByText("Texto final")).toBeVisible();
+  expect(save).toHaveBeenCalledWith("abc", { position: 5, completed: false, revision: 1 });
+});
+
 it("a prévia do aluno no Studio usa a mesma formatação e oculta a fonte", async () => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   vi.spyOn(api, "studio_list").mockResolvedValue({

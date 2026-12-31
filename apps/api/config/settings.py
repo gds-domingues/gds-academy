@@ -303,6 +303,7 @@ CSRF_FAILURE_VIEW = "base.views.csrf_failure"
 
 APPEND_SLASH = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+TRUST_GDS_PROXY = env_bool("DJANGO_TRUST_GDS_PROXY", False)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
@@ -353,10 +354,13 @@ REST_FRAMEWORK: dict[str, Any] = {
     "PAGE_SIZE": env_int("DRF_PAGE_SIZE", 20),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "base.exceptions.api_exception_handler",
-    "DEFAULT_THROTTLE_CLASSES": [],
+    "DEFAULT_THROTTLE_CLASSES": ["modules.accounts.throttles.AccountThrottle"],
     "DEFAULT_THROTTLE_RATES": {
         "anon": "60/min",
-        "user": "300/min",
+        "user": os.environ.get("DJANGO_USER_THROTTLE_RATE", "300/min"),
+        "guest": os.environ.get("DJANGO_GUEST_THROTTLE_RATE", "10/min"),
+        "verify": os.environ.get("DJANGO_VERIFY_THROTTLE_RATE", "60/min"),
+        "login_origin": os.environ.get("DJANGO_LOGIN_ORIGIN_RATE", "60/min"),
         "login": os.environ.get("DJANGO_LOGIN_THROTTLE_RATE", "10/min"),
     },
 }

@@ -19,7 +19,7 @@ from modules.accounts.models import Organization, User
 from modules.accounts.policies import demo_mode_enabled
 from modules.accounts.serializers import ERROR_RESPONSES, ErrorSerializer, MeSerializer
 from modules.accounts.services import build_me_payload
-from modules.accounts.throttles import LoginRateThrottle
+from modules.accounts.throttles import GuestThrottle
 from modules.assessment.attempts.models import Attempt
 from modules.assessment.attempts.services import conflict, lock_enrollment
 from modules.catalog.models import Edition, Origin
@@ -32,7 +32,12 @@ from modules.catalog.services import (
 from modules.catalog.views import PAGINATION_PARAMETERS
 from modules.content.demo import demo_asset_bytes
 from modules.content.models import Lesson, LessonImage
-from modules.content.services import lesson_payload, lessons_for_chapter
+from modules.content.services import (
+    ContentValidationError,
+    lesson_payload,
+    lessons_for_chapter,
+    validate_lesson_image_link,
+)
 from modules.rewards.models import XPEvent
 
 from . import serializers as dto
@@ -60,7 +65,7 @@ class SessionInfoView(APIView):
 
 class GuestView(APIView):
     permission_classes: ClassVar[list] = [AllowAny]
-    throttle_classes: ClassVar[list] = [LoginRateThrottle]
+    throttle_classes: ClassVar[list] = [GuestThrottle]
 
     @extend_schema(operation_id="demo_enter", request=None, responses={201: MeSerializer, **ERRORS})
     @transaction.atomic
@@ -189,12 +194,19 @@ class IllustrationView(APIView):
         responses={(200, "image/svg+xml"): OpenApiTypes.BINARY, **ERRORS},
     )
     def get(self, request, id):
-        image = LessonImage.objects.select_related("asset").filter(pk=id).first()
+        image = (
+            LessonImage.objects.select_related("asset", "page", "section")
+            .filter(pk=id)
+            .first()
+        )
         if not image:
             raise not_found_error()
         lesson, _ = access(request.user, image.lesson_id)
-        if not any(entry["id"] == id for entry in lesson_payload(lesson)["images"]):
-            raise not_found_error()
+        image.lesson = lesson
+        try:
+            validate_lesson_image_link(image)
+        except ContentValidationError as exc:
+            raise not_found_error() from exc
         if hasattr(image.asset, "import_batch"):
             mime = {
                 "png": "image/png",

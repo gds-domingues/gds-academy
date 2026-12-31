@@ -104,7 +104,14 @@ PRIVATE_OPERATIONS: list[tuple[str, str]] = [
     ("/api/v1/auth/logout", "post"),
 ]
 
+OPTIONAL_SESSION_OPERATIONS = [
+    ("/api/v1/session", "get"),
+    ("/api/v1/demo/enter", "post"),
+]
+
 PUBLIC_OPERATIONS: list[tuple[str, str]] = [
+    ("/api/v1/health/live", "get"),
+    ("/api/v1/health/ready", "get"),
     ("/api/v1/verify", "post"),
     ("/api/v1/auth/csrf", "get"),
     ("/api/v1/auth/login", "post"),
@@ -160,6 +167,14 @@ def test_private_and_public_security_contract(schema: dict[str, Any]) -> None:
     assert cookie_auth["type"] == "apiKey"
     assert cookie_auth["in"] == "cookie"
     assert cookie_auth["name"] == "gds_session"
+
+    classified = PRIVATE_OPERATIONS + OPTIONAL_SESSION_OPERATIONS + PUBLIC_OPERATIONS
+    assert len(set(classified)) == len(classified)
+    assert set(classified) == {
+        (path, method) for path, methods in EXPECTED_OPERATIONS.items() for method in methods
+    }
+    for path, method in OPTIONAL_SESSION_OPERATIONS:
+        assert schema["paths"][path][method]["security"] == [{"cookieAuth": []}, {}]
 
     for path, method in PUBLIC_OPERATIONS:
         operation = schema["paths"][path][method]

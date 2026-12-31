@@ -6,7 +6,7 @@
 
 **Uma plataforma de estudo de segurança da informação para rodar no seu computador.**
 
-[Começar com Docker](#começar-com-docker) · [Como funciona](#como-funciona) · [Content Studio](#content-studio) · [Arquitetura](#arquitetura) · [Desenvolvimento](#desenvolvimento)
+[Começar com Docker](#começar-com-docker) · [Como funciona](#como-funciona) · [Content Studio](#content-studio) · [Arquitetura](#arquitetura) · [Revisão da API e interface](docs/revisao-vice.md) · [Desenvolvimento](#desenvolvimento)
 
 `v0.2.0` &nbsp; `Português do Brasil` &nbsp; `Next.js` &nbsp; `Django REST` &nbsp; `Docker Compose`
 

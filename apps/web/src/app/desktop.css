@@ -1,0 +1,172 @@
+:root {
+  --rim: color-mix(in srgb, var(--ink) 18%, transparent);
+  --depth: color-mix(in srgb, var(--bg) 50%, #0d0925 50%);
+  --rail: linear-gradient(90deg, #5140ae, #963577 85%, #ae346f);
+}
+.desktop {
+  background: radial-gradient(ellipse at 75% 0, color-mix(in srgb, var(--xp) 7%, transparent), transparent 50rem),
+    radial-gradient(color-mix(in srgb, var(--line) 45%, transparent) .75px, transparent 1px) center / 18px 18px;
+}
+.desktop aside > div:first-child, .workspace > header {
+  background: linear-gradient(100deg, var(--surface), var(--raised));
+  border-bottom: 2px solid var(--line);
+}
+.desktop aside nav a, .desktop aside button, .gds-dialog-content,
+.gds-dialog-content :is(a,button), .badge, .control, .desktop .panel, .desktop .hero-panel {
+  border-radius: 5px;
+}
+.desktop aside nav a[aria-current] {
+  box-shadow: inset 3px 0 var(--action);
+}
+.desktop .panel, .desktop .hero-panel {
+  min-width: 0;
+  box-shadow: inset 1px 1px var(--rim), 3px 3px 0 color-mix(in srgb, var(--depth) 22%, transparent);
+}
+.desktop .panel > h2:first-child, .notes-window h2 {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.desktop .panel > h2:first-child::after, .notes-window h2::after, .title-bar i {
+  content: "";
+  flex: 1;
+  height: 7px;
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px);
+  opacity: .24;
+}
+.desktop .control {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.control:not(.bg-transparent), .desktop aside button[aria-pressed] {
+  box-shadow: inset 1px 1px 0 #ffffff36, inset -1px -1px 0 #100e3033, 2px 2px 0 color-mix(in srgb, var(--depth) 38%, transparent);
+}
+.control.bg-action { font-weight: 700 }
+.control:active:not(:disabled) { box-shadow: inset 2px 2px #100e3033 }
+.desktop :is(.study,.studio) :is(input:not([type=radio],[type=checkbox]),textarea,select) {
+  border-radius: 3px;
+  box-shadow: inset 2px 2px 0 #0b082520;
+  min-width: 0;
+}
+.account > :first-child { margin-right: auto }
+.account .control { padding-inline: .8rem }
+.activities {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: .75rem;
+}
+.activities .control { flex-direction: column; padding: 1rem .35rem; font-size: .9rem }
+.activities svg { color: var(--action) }
+.activities a:nth-child(even) svg { color: var(--xp) }
+.skyline {
+  background: #25184d url(/vice.svg) center / cover no-repeat;
+}
+.hero-panel .skyline {
+  position: absolute;
+  inset: 0 0 0 53%;
+  mask-image: linear-gradient(90deg, transparent 7%, black 45%);
+  z-index: -1;
+}
+.hero-copy { max-width: 56% }
+.entry-theme { display: none }
+.desktop:has(.entry) > aside, .workspace:has(.entry) > nav,
+.workspace:has(.entry) > header > button:not(.entry-theme) { display: none }
+.workspace:has(.entry) { padding-left: 0 }
+.workspace:has(.entry) > header {
+  display: flex;
+  padding-inline: max(1rem, (100% - 1110px) / 2);
+  height: 4.25rem;
+}
+.workspace:has(.entry) .entry-theme, .password button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.workspace:has(.entry) main { display: grid; padding-block: clamp(1.25rem, 6vh, 5rem) }
+.entry {
+  width: min(100%, 1090px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.intro {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  min-height: 550px;
+  background: #151331;
+  color: white;
+  border: 1px solid #7268ae;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #28185244;
+}
+.intro .skyline {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66%;
+  z-index: -1;
+  border-radius: 5px 5px 0 0;
+  mask-image: linear-gradient(black 78%,transparent);
+}
+.intro-copy { padding: 1.85rem 2.25rem 2.25rem }
+.intro h1 {
+  font: 750 clamp(2.3rem, 4.5vw, 3.8rem)/.99 var(--font-sans);
+  letter-spacing: -.055em;
+}
+.intro em { display: block; color: #ff97c9; font-style: normal }
+.intro p { margin-top: 1rem; max-width: 45ch; color: #dedcf5; line-height: 1.55 }
+.login { --pad: clamp(1.15rem, 3vw, 2rem); padding: var(--pad) }
+.login .title-bar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: calc(4px - var(--pad)) calc(4px - var(--pad)) .4rem;
+  padding: .5rem .7rem;
+  background: var(--rail);
+  color: white;
+  font: bold .85rem/1.4 var(--font-mono);
+}
+.title-bar i { opacity: .5 }
+.study .login h2 { font-size: 1.6rem; letter-spacing: -.04em }
+.password { position: relative }
+.password input { padding-right: 3.25rem }
+.password button { position: absolute; right: 1px; top: 50%; transform: translateY(-50%) }
+.password button:hover,.entry-theme:hover { color: var(--action) }
+.study .reading-window { border-top: 3px solid var(--action) }
+.study .notes-window { border-top: 3px solid var(--xp) }
+@media (max-width: 960px) {
+  .activities { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .intro-copy { padding: 1.5rem }
+}
+@media (max-width: 799px) {
+  .entry { grid-template-columns: minmax(0, 1fr); max-width: 480px; gap: 1.2rem }
+  .intro { min-height: 0; border: 0; background: none; box-shadow: none; color: var(--ink) }
+  .intro .skyline { inset: 0 0 0 auto; width: 49%; height: 100%; mask-image: linear-gradient(90deg, transparent, black 48%); border-radius: 4px }
+  .intro-copy { padding: .85rem 0 }
+  .intro p { display: none }
+  .intro h1 { font-size: clamp(1.6rem, 6.7vw, 2.2rem) }
+  .intro em { color: var(--xp) }
+  .workspace:has(.entry) main { padding-block: 1rem 2rem }
+  .workspace:has(.entry) > header { height: 3.5rem }
+}
+@media (max-width: 640px) {
+  .hero-panel .skyline { position: relative; inset: auto; margin: -1.5rem -1.5rem 0; height: 8rem; mask-image: linear-gradient(black 75%,transparent); background-position: center 64% }
+  .hero-copy { max-width: none }
+  .activities { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem }
+  .activities .control { flex-direction: row; font-size: .84rem; padding-block: .65rem }
+  .account > :first-child { flex-basis: 100%; width: fit-content; flex-grow: 0; border: 0; padding-left: 0; background: none }
+  .account .control { padding: .45rem .55rem; font-size: .825rem }
+}
+@media (forced-colors: active) {
+  .skyline { display: none }
+  .intro { min-height: 0 }
+  .hero-copy { max-width: none }
+  .control, .desktop [aria-current] { border: 2px solid ButtonText }
+}

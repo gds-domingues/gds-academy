@@ -101,6 +101,11 @@ def test_dashboard_history_replay_and_atomicity():
     fill(user, new, [0] * 20)
     submit(user, new["id"], "other")
     assert get("reviews")["count"] == 2
+    page = get("reviews?page_size=1&page=2")
+    assert page["results"][0]["id"] == str(attempt.pk)
+    assert page["previous"] and not page["next"]
+    assert get("dashboard")["attempts"] == 2
+    assert get("dashboard")["passed"] == 1
     assert get("dashboard")["xp"] == 1350
     assert get("recommendations")["results"][0]["action"] == "blind"
     assert len(get("dashboard")["chapters"]) == 2

@@ -227,7 +227,12 @@ def estimate(scores, objectives, reviews, practical, confidence, timely):
 
 def dashboard(user):
     _, entries = scope(user)
-    sessions = Simulation.objects.filter(enrollment__in=entries).order_by("-started")
+    sessions = (
+        Simulation.objects.filter(enrollment__in=entries)
+        .select_related("enrollment")
+        .defer("questions", "answers")
+        .order_by("-started", "-pk")
+    )
     history = []
     for exam in sessions[:30]:
         if not exam.finished and exam.deadline <= timezone.now():
@@ -251,9 +256,9 @@ def dashboard(user):
         metrics = skills(current)
         objectives = [s["mean"] for s in metrics] if all(s["sample"] >= 5 for s in metrics) else []
         recalls = Recall.objects.filter(evidence__item__attempt__enrollment=entry)
-        evidence = list(observations(current))
+        evidence = list(observations(current).values_list("credit", "confidence"))
         confidence = [
-            100 - abs(r.credit - r.confidence) for r in evidence if r.confidence is not None
+            100 - abs(credit - level) for credit, level in evidence if level is not None
         ]
         components = estimate(
             [100 * r["earned"] / r["possible"] for r in recent],

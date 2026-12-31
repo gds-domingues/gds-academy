@@ -205,7 +205,12 @@ def action(user, col, op, data):
             record = records(col).get(pk=data["id"])
             return {**record.payload, "id": record.pk}
         if op in {"simulate", "import"}:
-            raw = base64.b64decode(data["file"], validate=True)
+            encoded = data["file"]
+            require(
+                isinstance(encoded, str) and len(encoded) <= 2_000_000,
+                "Use a importação local para arquivos maiores que 1,5 MB.",
+            )
+            raw = base64.b64decode(encoded, validate=True)
             require(len(raw) <= 1500000, "Use a importação local para arquivos maiores que 1,5 MB.")
             args = (user, col.id, data["path"], raw)
             if op == "simulate":

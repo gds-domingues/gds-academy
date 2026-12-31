@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 
@@ -10,10 +10,12 @@ export function message(e: unknown) {
     : "Falha de conexão. Confira a rede e tente outra vez.";
 }
 export function useAction() {
+  const pending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function run(job: () => Promise<unknown>) {
-    if (busy) return;
+    if (pending.current) return;
+    pending.current = true;
     setBusy(true);
     setError("");
     try {
@@ -21,6 +23,7 @@ export function useAction() {
     } catch (e) {
       setError(message(e));
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }

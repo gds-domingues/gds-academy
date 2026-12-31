@@ -86,7 +86,7 @@ class DashboardView(APIView):
         return Response(services.dashboard(request.user, membership, entries))
 
 
-def collection(operation, dto, loader):
+def collection(operation, dto, loader, serialize=None):
     page = inline_serializer(
         name="Paginated" + dto.__name__.removesuffix("Serializer"),
         fields={
@@ -107,12 +107,14 @@ def collection(operation, dto, loader):
             _, entries = get_scope(request)
             pagination = DefaultPagination()
             records = pagination.paginate_queryset(loader(entries), request, view=self)
-            return pagination.get_paginated_response(records)
+            return pagination.get_paginated_response(serialize(records) if serialize else records)
 
     return CollectionView.as_view()
 
 
-reviews = collection("me_reviews", HistorySerializer, services.history)
+reviews = collection(
+    "me_reviews", HistorySerializer, services.graded_attempts, services.history_rows
+)
 skills = collection("me_skills", SkillSerializer, services.skills)
 recommendations = collection(
     "me_recommendations", RecommendationSerializer, services.recommendations

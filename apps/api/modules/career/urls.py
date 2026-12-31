@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from modules.accounts.serializers import ERROR_RESPONSES, ErrorSerializer
+from modules.accounts.throttles import VerifyThrottle
 
 from .services import command, dashboard, verify
 
@@ -60,6 +61,7 @@ class CareerView(APIView):
 
 
 class VerifyView(APIView):
+    throttle_classes: ClassVar[list[type]] = [VerifyThrottle]
     authentication_classes: ClassVar[list[type]] = []
     permission_classes: ClassVar[list[type]] = [AllowAny]
 

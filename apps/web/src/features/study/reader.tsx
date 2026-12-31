@@ -18,7 +18,7 @@ export function Reader({ id, anchor }: { id: string; anchor: string | null }) {
       }
     >
       {([lesson, notes]) => (
-        <LessonBody lesson={lesson} initial={notes.results} anchor={anchor} />
+        <LessonBody lesson={lesson} initial={notes.results} hasMore={!!notes.next} anchor={anchor} />
       )}
     </Load>
   );
@@ -26,18 +26,22 @@ export function Reader({ id, anchor }: { id: string; anchor: string | null }) {
 function LessonBody({
   lesson,
   initial,
+  hasMore,
   anchor,
 }: {
   lesson: Lesson;
   initial: Note[];
+  hasMore: boolean;
   anchor: string | null;
 }) {
   const [reading, setReading] = useState(lesson.reading);
   const [visible, setVisible] = useState(
     lesson.sections.find((s) => s.anchor === anchor)?.position ??
-      reading.position,
+      (lesson.sections.some((s) => s.position === reading.position)
+        ? reading.position : lesson.sections[0]?.position ?? 1),
   );
   const [notes, setNotes] = useState(initial);
+  const [nextPage, setNextPage] = useState(hasMore ? 2 : null);
   const [note, setNote] = useState("");
   const [status, setStatus] = useState("");
   const { run, busy, notice } = useAction();
@@ -56,7 +60,10 @@ function LessonBody({
       document.getElementById("leitura")?.focus();
     });
   }
-  const end = visible === lesson.sections.length;
+  const index = lesson.sections.indexOf(section);
+  const previous = lesson.sections[index - 1];
+  const next = lesson.sections[index + 1];
+  const end = !next;
   return (
     <>
       <Heading
@@ -67,7 +74,7 @@ function LessonBody({
         <InlineMarkdown text={lesson.title} />
       </Heading>
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(250px,1fr)]">
-        <Panel className="grid min-w-0 grid-cols-1 gap-5">
+        <Panel className="reading-window grid min-w-0 grid-cols-1 gap-5">
           {lesson.sections.length > 1 && (
             <div className="flex flex-wrap gap-2" aria-label="Seções">
               {lesson.sections.map((s) => (
@@ -95,7 +102,10 @@ function LessonBody({
             <StudyMarkdown text={section.body} title={section.title} />
           </div>
           {lesson.images
-            .filter((img) => img.section_anchor === section.anchor)
+            .filter((img) =>
+              img.section_anchor === section.anchor ||
+              (img.section_anchor === null && section.id === lesson.sections[0]?.id)
+            )
             .map((img) => (
               <figure key={img.id}>
                 <Image
@@ -107,7 +117,8 @@ function LessonBody({
                   className="w-full rounded-xl"
                 />
                 <figcaption className="mt-2 text-sm text-muted">
-                  {img.caption} · pág. {img.page_index}
+                  {img.caption}
+                  {img.page_index != null && (img.caption ? " · " : "") + "pág. " + img.page_index}
                 </figcaption>
               </figure>
             ))}
@@ -117,8 +128,8 @@ function LessonBody({
           {notice}
           <div className="flex flex-wrap justify-between gap-2">
             <Button
-              disabled={busy || visible === 1 || !!note.trim()}
-              onClick={() => move(visible - 1)}
+              disabled={busy || !previous || !!note.trim()}
+              onClick={() => previous && move(previous.position)}
             >
               Anterior
             </Button>
@@ -130,18 +141,19 @@ function LessonBody({
               <Button
                 variant="primary"
                 disabled={busy || !!note.trim()}
-                onClick={() => move(end ? visible : visible + 1, end)}
+                onClick={() => move(next?.position ?? visible, end)}
               >
                 {end ? "Concluir lição" : "Próxima seção"}
               </Button>
             )}
           </div>
         </Panel>
-        <Panel className="grid gap-4">
+        <Panel className="notes-window grid gap-4">
           <h2>Notas privadas</h2>
           <label>
             Nota da seção {visible}
             <textarea
+              readOnly={busy}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={4000}
@@ -178,6 +190,16 @@ function LessonBody({
               <p className="mt-2 whitespace-pre-wrap">{n.text}</p>
             </div>
           ))}
+          {nextPage && (
+            <Button disabled={busy} onClick={() => run(async () => {
+              const page = await api.notes_list({ lesson: lesson.id, page_size: 100, page: nextPage });
+              setNotes((prev) => {
+                const ids = new Set(prev.map((item) => item.id));
+                return [...prev, ...page.results.filter((item) => !ids.has(item.id))];
+              });
+              setNextPage(page.next ? nextPage + 1 : null);
+            })}>Carregar notas anteriores</Button>
+          )}
         </Panel>
       </div>
       <Go href="/trilha">Voltar à trilha</Go>

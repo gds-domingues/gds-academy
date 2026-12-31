@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {m.common.skip}
       </a>
-      <div className="min-h-dvh xl:flex">
+      <div className="desktop min-h-dvh xl:flex">
         <aside className="hidden xl:fixed xl:inset-y-0 xl:left-0 xl:z-30 xl:flex xl:w-[232px] xl:flex-col xl:border-r xl:border-line xl:bg-surface"
         >
           <div className="flex h-16 shrink-0 items-center border-b border-line px-4">
@@ -143,9 +143,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <div className="flex min-h-dvh min-w-0 flex-1 flex-col xl:pl-[232px]">
+        <div className="workspace flex min-h-dvh min-w-0 flex-1 flex-col xl:pl-[232px]">
           <header className="flex h-14 items-center justify-between border-b border-line bg-bg px-4 md:px-6 xl:hidden">
             <Brand />
+            <button type="button" className="entry-theme" onClick={toggleTheme}
+              aria-label={m.common.theme + " · " + (theme === "light" ? m.common.themeToDark : m.common.themeToLight)}>
+              {theme === "light" ? <Moon size={19}/> : <Sun size={19}/>}
+            </button>
             <button
               type="button"
               onClick={() => openMore("drawer")}

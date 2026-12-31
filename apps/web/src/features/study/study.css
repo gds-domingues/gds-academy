@@ -42,7 +42,7 @@
   padding: 0.75rem 1.25rem;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 1rem;
+  border-radius: 4px;
 }
 .study .choice {
   display: flex;
@@ -50,7 +50,7 @@
   padding: 1rem;
   gap: 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 0.8rem;
+  border-radius: 5px;
   cursor: pointer;
   line-height: 1.5;
 }
@@ -68,20 +68,6 @@
 .study .choice:hover {
   border-color: var(--action);
 }
-.study .entry {
-  display: grid;
-  align-items: center;
-  max-width: 1020px;
-  width: 100%;
-  margin: auto;
-  gap: 2rem;
-  min-height: 76dvh;
-}
-.study .intro {
-  display: grid;
-  gap: 1.5rem;
-  align-content: center;
-}
 .study .question-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
@@ -90,7 +76,7 @@
 .study .question-number {
   position: relative;
   min-height: 46px;
-  border-radius: 0.6rem;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--bg);
   font-family: var(--font-mono);
@@ -115,30 +101,10 @@
 .study svg {
   flex-shrink: 0;
 }
-@media (min-width: 800px) {
-  .study .entry {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 4rem;
-  }
-}
-@media (max-width: 799px) {
-  .study .intro img {
-    display: none;
-  }
-  .study .intro {
-    gap: 0.85rem;
-  }
-  .study .entry {
-    gap: 1.25rem;
-  }
-}
 @media (max-width: 420px) {
   .study .choice {
     padding: 0.75rem;
     gap: 0.5rem;
-  }
-  .study .entry h1 {
-    font-size: 2rem;
   }
   .study .question-grid {
     gap: 0.4rem;
@@ -147,7 +113,7 @@
 .study progress {
   appearance: none;
   height: 0.55rem;
-  border-radius: 1rem;
+  border-radius: 4px;
   background: var(--raised);
   overflow: hidden;
 }

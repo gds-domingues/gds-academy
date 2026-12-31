@@ -11,12 +11,19 @@
 		-Server
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
-		Referrer-Policy "strict-origin-when-cross-origin"
+		Referrer-Policy "same-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		?Content-Security-Policy "object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 	}
 
 	@backend path /api/* /admin /admin/* /static/*
 	handle @backend {
-		reverse_proxy api:8000
+		request_body /api/* {
+			max_size 5242880
+		}
+		reverse_proxy api:8000 {
+			header_up X-GDS-Client-IP {http.request.remote.host}
+		}
 	}
 
 	handle {

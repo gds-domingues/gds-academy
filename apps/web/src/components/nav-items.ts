@@ -20,6 +20,7 @@ export function isNavActive(pathname: string, href: string): boolean {
   if (href === "/trilha") {
     return (
       pathname === "/trilha" ||
+      pathname === "/licao" ||
       pathname.startsWith("/arena") ||
       pathname.startsWith("/conferencia") ||
       pathname.startsWith("/resultado")

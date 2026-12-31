@@ -1,7 +1,7 @@
 from collections import Counter, defaultdict
 from datetime import timedelta
 
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.utils import timezone
 
 from modules.accounts.policies import demo_mode_enabled
@@ -112,7 +112,16 @@ def observations(entries):
             item__attempt__chapter__is_published=True,
             observed_at__gte=timezone.now() - timedelta(days=90),
         )
-        .select_related("item__version__objective", "item__attempt__chapter")
+        .select_related("item__version", "item__attempt__chapter")
+        .only(
+            "credit",
+            "confidence",
+            "observed_at",
+            "item__family_id",
+            "item__version__objective_id",
+            "item__attempt__chapter__title",
+            "item__attempt__chapter__edition_id",
+        )
         .order_by("-observed_at", "item_id")
     )
 
@@ -165,12 +174,16 @@ def recommendations(entries):
     return sorted(suggestions, key=lambda r: (priority[r["action"]], r["mean"], r["code"]))
 
 
-def history(entries):
-    attempts = (
+def graded_attempts(entries):
+    return (
         Attempt.objects.filter(enrollment__in=entries, status="graded", chapter__is_published=True)
         .select_related("chapter", "result")
+        .defer("policy", "selection")
         .order_by("-finished_at", "pk")
     )
+
+
+def history_rows(attempts):
     return [
         {
             "id": str(a.pk),
@@ -188,7 +201,10 @@ def history(entries):
 
 
 def dashboard(user, membership, entries):
-    attempts = history(entries)
+    attempts = graded_attempts(entries)
+    totals = attempts.aggregate(
+        attempts=Count("pk"), passed=Count("pk", filter=Q(result__passed=True))
+    )
     groups = defaultdict(list)
     for row in observations(entries):
         groups[row.item.attempt.chapter_id].append(row)
@@ -209,9 +225,8 @@ def dashboard(user, membership, entries):
     return {
         "origin": origin,
         **balance(user, membership, origin),
-        "attempts": len(attempts),
-        "passed": sum(a["passed"] for a in attempts),
-        "recent": attempts[:10],
+        **totals,
+        "recent": history_rows(attempts[:10]),
         "chapters": chapters,
     }
 

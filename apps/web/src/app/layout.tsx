@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b111a",
+  themeColor: "#101027",
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=window.localStorage.getItem('gds-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;

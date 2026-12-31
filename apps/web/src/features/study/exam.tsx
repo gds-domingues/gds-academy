@@ -220,7 +220,7 @@ function Questions({
                 <input
                   name="option"
                   type="radio"
-                  aria-disabled={busy}
+                  disabled={busy}
                   checked={option.id === q.selected}
                   onChange={() => {
                     if (!busy) save({ selected: option.id });

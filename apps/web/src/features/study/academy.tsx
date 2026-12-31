@@ -2,8 +2,9 @@
 import { InlineMarkdown } from "@/components/study-markdown";
 
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import Image from "next/image";
-import { ArrowRight, BookOpen, LockKeyhole, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import { ArrowRight, BookOpen, LockKeyhole, Monitor, Eye, EyeOff, Flag, Users, Briefcase, Headphones, FlaskConical, ClipboardList } from "lucide-react";
 import {
   api,
   type SessionInfo,
@@ -16,44 +17,35 @@ import { useI18n } from "@/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Panel, Badge } from "@/components/ui/surface";
 import { field, Go, Heading, Load, useAction, states, percent } from "./shared";
-import { Reader } from "./reader";
-import { Journey } from "@/journey/journey";
-import { Intelligence } from "@/intelligence/report";
-import { Labs } from "@/labs/labs";
-import { Tutor } from "@/tutor/tutor";
-import { Career } from "@/career/career";
-import { Community } from "@/community/community";
-import { Organizations } from "@/organizations/organizations";
-import { Exams } from "@/exams/exams";
-import { Exam, Review } from "./exam";
 import "./study.css";
+
+const loading = () => <p role="status">Carregando…</p>;
+const Reader = dynamic(() => import("./reader").then((m) => m.Reader), { loading });
+const Journey = dynamic(() => import("@/journey/journey").then((m) => m.Journey), { loading });
+const Intelligence = dynamic(() => import("@/intelligence/report").then((m) => m.Intelligence), { loading });
+const Labs = dynamic(() => import("@/labs/labs").then((m) => m.Labs), { loading });
+const Tutor = dynamic(() => import("@/tutor/tutor").then((m) => m.Tutor), { loading });
+const Career = dynamic(() => import("@/career/career").then((m) => m.Career), { loading });
+const Community = dynamic(() => import("@/community/community").then((m) => m.Community), { loading });
+const Organizations = dynamic(() => import("@/organizations/organizations").then((m) => m.Organizations), { loading });
+const Exams = dynamic(() => import("@/exams/exams").then((m) => m.Exams), { loading });
+const Exam = dynamic(() => import("./exam").then((m) => m.Exam), { loading });
+const Review = dynamic(() => import("./exam").then((m) => m.Review), { loading });
 
 function SignIn({ demo }: { demo: boolean }) {
   const { run, busy, notice } = useAction();
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="entry">
       <div className="intro">
-        <div className="eyebrow">
-          <ShieldCheck size={18} aria-hidden /> GDS Academy
+        <div className="skyline" aria-hidden="true" />
+        <div className="intro-copy">
+          <h1 tabIndex={-1}>Segurança da <em>informação</em></h1>
+          <p>Estude por capítulos, pratique com situações do dia a dia e descubra o que revisar.</p>
         </div>
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-          Segurança da informação
-        </h1>
-        <p className="max-w-md text-lg text-muted">
-          Estude por capítulos. Tome decisões em cenários práticos e descubra o
-          que revisar antes de avançar.
-        </p>
-        <Image
-          src="/shield.svg"
-          width={320}
-          height={260}
-          alt=""
-          priority
-          unoptimized
-          className="mx-auto w-52 md:w-64"
-        />
       </div>
-      <Panel className="grid gap-5 self-center">
+      <Panel className="login grid gap-5 self-center">
+        <div className="title-bar" aria-hidden="true"><Monitor size={16}/> GDS Academy <i /></div>
         <h2>Entrar na plataforma</h2>
         <form
           className="grid gap-4"
@@ -78,18 +70,28 @@ function SignIn({ demo }: { demo: boolean }) {
               required
             />
           </label>
-          <label>
-            Senha
-            <input
-              type="password"
-              className={field}
-              name="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
+          <div>
+            <label htmlFor="password">Senha</label>
+            <div className="password">
+              <input
+                type={showPassword ? "text" : "password"}
+                className={field}
+                name="password"
+                id="password"
+                autoComplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
           <Button variant="primary" type="submit" disabled={busy}>
-            Entrar <ArrowRight size={18} />
+            {busy ? "Aguarde…" : "Entrar"} <ArrowRight size={18} />
           </Button>
         </form>
         {notice}
@@ -97,8 +99,7 @@ function SignIn({ demo }: { demo: boolean }) {
           <div className="grid gap-3 border-t border-line pt-5">
             <span className="eyebrow">Demonstração · Cooperativa Ipê</span>
             <p className="text-sm text-muted">
-              Explore duas missões fictícias sem cadastro. A sessão de visitante
-              fica neste navegador e pode ser apagada ao sair.
+              Experimente duas missões sem cadastro. Ao sair, você pode apagar o progresso.
             </p>
             <Button
               disabled={busy}
@@ -122,7 +123,7 @@ function Account({ session }: { session: SessionInfo }) {
   const { run, busy, notice } = useAction();
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="account flex flex-wrap items-center gap-2">
         <Badge>
           {session.demo ? "Demonstração · Dados fictícios" : "Área do aluno"}
         </Badge>
@@ -165,10 +166,10 @@ function Account({ session }: { session: SessionInfo }) {
   );
 }
 
-async function catalog(edition: string) {
+async function catalog(edition: string, home: boolean) {
   const [courses, dash] = await Promise.all([
     api.courses_list({ page_size: 100 }),
-    api.me_dashboard(),
+    home ? api.me_dashboard() : null,
   ]);
   const editions = courses.results.flatMap((c) => c.editions);
   const current =
@@ -182,17 +183,24 @@ async function catalog(edition: string) {
   const chapters = current?.enrolled
     ? (await api.edition_chapters_list(current.id, { page_size: 100 })).results
     : [];
-  const lessons = await Promise.all(
-    chapters
-      .filter((c) => !c.locked)
-      .map(async (c) => [c.id, await api.chapter_study(c.id)] as const),
-  );
+  const unlocked = chapters.filter((c) => !c.locked);
+  const studies: Record<string, Study> = {};
+  // Uma edição longa não deve disparar todas as leituras ao mesmo tempo.
+  let next = 0;
+  async function loadNext() {
+    while (next < unlocked.length) {
+      const chapter = unlocked[next++];
+      if (!chapter) break;
+      studies[chapter.id] = await api.chapter_study(chapter.id);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, unlocked.length) }, loadNext));
   return {
     dash,
     editions,
     current,
     chapters,
-    studies: Object.fromEntries(lessons) as Record<string, Study>,
+    studies,
   };
 }
 function StudyCard({
@@ -218,7 +226,7 @@ function StudyCard({
                 : "Disponível"}
         </Badge>
       </div>
-      <h2>{c.title}</h2>
+      <h2><InlineMarkdown text={c.title} /></h2>
       <p className="text-muted">
         <InlineMarkdown text={c.summary} />
       </p>
@@ -348,35 +356,15 @@ function Home({
   return (
     <>
       <Heading label="Sua jornada">Início</Heading>
-      <nav
-        aria-label="Atividades de estudo"
-        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
-      >
-        <Go href="/jornada">Missões e revisão</Go>
-        <Go href="/simulados">Simulados</Go>
-
-        <Go href="/comunidade">Comunidade</Go>
-        <Go href="/carreira">Carreira</Go>
-        <Go href="/argus">ARGUS</Go>
-        <Go href="/laboratorios">Laboratórios</Go>
-      </nav>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(240px,1fr)]">
         <section className="hero-panel relative isolate grid content-center gap-4 overflow-hidden rounded-2xl border border-line p-6 md:p-9">
-          <Image
-            src="/shield.svg"
-            width={320}
-            height={260}
-            alt=""
-            unoptimized
-            priority
-            className="absolute top-1/2 right-2 hidden w-[34%] -translate-y-1/2 sm:block"
-          />
-          <div className="grid justify-items-start gap-4 sm:max-w-[65%]">
+          <div aria-hidden="true" className="skyline"/>
+          <div className="hero-copy grid justify-items-start gap-4">
             <span className="eyebrow">{current.book.title}</span>
-            <h2 className="text-3xl!">{active?.title ?? "Trilha concluída"}</h2>
+            <h2 className="text-3xl!"><InlineMarkdown text={active?.title ?? "Trilha concluída"} /></h2>
             <p className="text-muted">
-              {active?.summary ??
-                "Revise suas decisões e acompanhe as competências desenvolvidas."}
+              <InlineMarkdown text={active?.summary ??
+                "Revise suas decisões e acompanhe as competências desenvolvidas."} />
             </p>
             <Go href={target} primary>
               {study?.active
@@ -400,7 +388,7 @@ function Home({
           </strong>
           <progress
             className="w-full accent-xp"
-            value={dash.xp - 50 * dash.level * (dash.level - 1)}
+            value={dash.remaining ? dash.xp - 50 * dash.level * (dash.level - 1) : 100 * dash.level}
             max={100 * dash.level}
             aria-label="Progresso no nível"
           />
@@ -411,6 +399,18 @@ function Home({
           </p>
         </Panel>
       </div>
+      <nav
+        aria-label="Atividades de estudo"
+        className="activities"
+      >
+        <Go href="/jornada"><Flag size={18} aria-hidden/>Missões e revisão</Go>
+        <Go href="/simulados"><ClipboardList size={18} aria-hidden/>Simulados</Go>
+
+        <Go href="/comunidade"><Users size={18} aria-hidden/>Comunidade</Go>
+        <Go href="/carreira"><Briefcase size={18} aria-hidden/>Carreira</Go>
+        <Go href="/argus"><Headphones size={18} aria-hidden/>ARGUS</Go>
+        <Go href="/laboratorios"><FlaskConical size={18} aria-hidden/>Laboratórios</Go>
+      </nav>
       <div className="grid gap-5 md:grid-cols-2">
         <Panel className="grid content-start gap-3">
           <h2>Trilha de estudo</h2>
@@ -419,7 +419,7 @@ function Home({
               key={c.id}
               className="flex justify-between gap-3 border-t border-line pt-3"
             >
-              <span>{c.title}</span>
+              <span><InlineMarkdown text={c.title} /></span>
               <span className="text-sm text-muted">
                 {c.locked
                   ? "Bloqueado"
@@ -444,7 +444,7 @@ function Home({
           )}
           {dash.recent.slice(0, 3).map((r) => (
             <Go key={r.id} href={"/resultado?id=" + r.id}>
-              {r.title} · {percent(r.earned / 20)}
+              {r.title} · {percent(r.possible ? (100 * r.earned) / r.possible : null)}
             </Go>
           ))}
           <Go href="/mapa">Ver competências</Go>
@@ -468,7 +468,7 @@ function Library({
   const { current, chapters, studies, editions } = data;
   if (!current)
     return <Heading label="Biblioteca">Nenhuma edição disponível</Heading>;
-  if (!trail && current.enrolled) return <Home {...data} current={current} />;
+  if (!trail && data.dash && current.enrolled) return <Home {...data} dash={data.dash} current={current} />;
   return (
     <>
       <Heading label="Trilha de estudo">{current.book.title}</Heading>
@@ -493,7 +493,7 @@ function Library({
           onClick={() =>
             run(async () => {
               await api.enrollments_create({ edition: current.id });
-              router.push("/trilha?edition=" + current.id);
+              window.location.replace("/trilha?edition=" + current.id);
             })
           }
         >
@@ -515,30 +515,30 @@ function Insights({ map }: { map: boolean }) {
   return (
     <Load
       load={async () =>
-        Promise.all([
-          api.me_skills({ page_size: 100 }),
-          api.me_recommendations(),
-          api.me_reviews({ page_size: 100 }),
-          api.me_xp(),
-          api.me_dashboard(),
-        ])
+        map
+          ? { kind: "map" as const, data: await Promise.all([
+              api.me_skills({ page_size: 100 }), api.me_xp(), api.me_dashboard(),
+            ]) }
+          : { kind: "review" as const, data: await Promise.all([
+              api.me_recommendations(), api.me_reviews({ page_size: 100 }),
+            ]) }
       }
     >
-      {([skills, rec, reviews, xp, dash]) => (
+      {(result) => (
         <>
           <Heading label="Desempenho">
             {map ? "Mapa de competências" : "Revisão"}
           </Heading>
           <Go href="/evolucao">Evolução e Galaxy</Go>
-          {map ? (
+          {result.kind === "map" ? (
             <>
-              <Profile dash={dash} />
+              <Profile dash={result.data[2]} />
               <p className="text-muted">
                 Últimos 90 dias · uma resposta por família. É preciso observar
                 pelo menos cinco famílias para classificar um objetivo.
               </p>
               <div className="grid gap-4 md:grid-cols-2">
-                {skills.results.map((s) => (
+                {result.data[0].results.map((s) => (
                   <Panel key={s.objective + s.chapter} className="grid gap-3">
                     <span className="eyebrow">
                       {s.code} · {states[s.state]}
@@ -556,9 +556,9 @@ function Insights({ map }: { map: boolean }) {
                 ))}
               </div>
               <details>
-                <summary>Extrato de XP · {xp.count} créditos</summary>
-                {xp.results.map((e) => (
-                  <p className="py-2" key={e.created_at}>
+                <summary>Extrato de XP · {result.data[1].count} créditos</summary>
+                {result.data[1].results.map((e, i) => (
+                  <p className="py-2" key={e.created_at + "-" + i}>
                     {new Date(e.created_at).toLocaleDateString("pt-BR")} ·{" "}
                     {
                       (
@@ -583,8 +583,8 @@ function Insights({ map }: { map: boolean }) {
             <>
               <Panel className="grid gap-3">
                 <h2>Recomendações</h2>
-                {rec.results.length ? (
-                  rec.results.map((r) => (
+                {result.data[0].results.length ? (
+                  result.data[0].results.map((r) => (
                     <p key={r.objective + r.chapter}>
                       <strong>{r.title}</strong> · {r.reason}
                     </p>
@@ -595,13 +595,13 @@ function Insights({ map }: { map: boolean }) {
               </Panel>
               <Panel className="grid gap-3">
                 <h2>Histórico de provas</h2>
-                {reviews.results.map((r) => (
+                {result.data[1].results.map((r) => (
                   <Go href={"/resultado?id=" + r.id} key={r.id}>
                     {new Date(r.finished_at).toLocaleDateString("pt-BR")} ·{" "}
-                    {r.title} · {percent(r.earned / 20)}
+                    {r.title} · {percent(r.possible ? (100 * r.earned) / r.possible : null)}
                   </Go>
                 ))}
-                {!reviews.count && <p>Nenhuma prova entregue.</p>}
+                {!result.data[1].count && <p>Nenhuma prova entregue.</p>}
               </Panel>
             </>
           )}
@@ -625,7 +625,7 @@ export function Academy() {
           preserved.
         </p>
       )}
-      <Load key={path + id + params.get("edition")} load={api.session_info}>
+      <Load key={JSON.stringify([path, id, params.get("edition"), params.get("section")])} load={api.session_info}>
         {(session) =>
           session.signed_in ? (
             <>
@@ -659,7 +659,7 @@ export function Academy() {
               ) : path === "/mapa" || path === "/revisao" ? (
                 <Insights map={path === "/mapa"} />
               ) : (
-                <Load load={() => catalog(params.get("edition") ?? "")}>
+                <Load load={() => catalog(params.get("edition") ?? "", path === "/")}>
                   {(data) => <Library data={data} trail={path !== "/"} />}
                 </Load>
               )}

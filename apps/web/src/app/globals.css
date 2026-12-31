@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./desktop.css";
 
 @theme inline {
   --color-bg: var(--bg);
@@ -28,24 +29,24 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b111a;
-  --surface: #121d2b;
-  --raised: #1b2a3b;
-  --ink: #f1f6fc;
-  --muted: #b5c4d3;
-  --border: #637d93;
-  --focus: #98d8ff;
-  --action: #52edbc;
-  --action-hover: #92ffda;
-  --on-action: #0b111a;
-  --xp: #c1adff;
+  --bg: #101027;
+  --surface: #1b1b38;
+  --raised: #28284d;
+  --ink: #f8f7ff;
+  --muted: #c1bfdc;
+  --border: #77789d;
+  --focus: #ffd978;
+  --action: #61efec;
+  --action-hover: #abfffa;
+  --on-action: #101027;
+  --xp: #ff8fc2;
   --warning: #f4c665;
   --error: #ffa6a9;
-  --line: #2a3a4e;
-  --selected: #103330;
-  --selected-line: #52edbc;
-  --hero-from: #11212d;
-  --hero-to: #102532;
+  --line: #42416a;
+  --selected: #18394e;
+  --selected-line: #61efec;
+  --hero-from: #1e1d44;
+  --hero-to: #302357;
   --overlay: rgb(3 8 14 / 0.72);
   --font-sans:
     "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial,
@@ -55,24 +56,24 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f6fa;
+  --bg: #f4f3ff;
   --surface: #ffffff;
-  --raised: #e7eef6;
-  --ink: #0b1622;
-  --muted: #44566b;
-  --border: #587087;
-  --focus: #0b63a8;
-  --action: #0a6a55;
-  --action-hover: #085545;
+  --raised: #eceafa;
+  --ink: #201a42;
+  --muted: #534f6b;
+  --border: #7c7799;
+  --focus: #8233ba;
+  --action: #006b73;
+  --action-hover: #005961;
   --on-action: #ffffff;
-  --xp: #5a3db5;
+  --xp: #ac2168;
   --warning: #7a5200;
   --error: #a4262c;
-  --line: #d3dde8;
-  --selected: #e2f3ee;
-  --selected-line: #0a6a55;
-  --hero-from: #e2f4ee;
-  --hero-to: #eaf1f8;
+  --line: #c8c5dc;
+  --selected: #dbf7f7;
+  --selected-line: #006b73;
+  --hero-from: #e4fafa;
+  --hero-to: #f2eafa;
   --overlay: rgb(11 22 34 / 0.55);
 }
 

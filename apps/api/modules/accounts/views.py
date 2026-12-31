@@ -23,7 +23,7 @@ from .serializers import (
     MeSerializer,
 )
 from .services import build_me_payload
-from .throttles import LoginRateThrottle
+from .throttles import LoginRateThrottle, OriginThrottle
 
 
 class CsrfView(APIView):
@@ -47,7 +47,7 @@ class LoginView(APIView):
 
     authentication_classes: ClassVar[list[type]] = []
     permission_classes: ClassVar[list[type]] = [AllowAny]
-    throttle_classes: ClassVar[list[type]] = [LoginRateThrottle]
+    throttle_classes: ClassVar[list[type]] = [OriginThrottle, LoginRateThrottle]
 
     @extend_schema(
         tags=["auth"],
