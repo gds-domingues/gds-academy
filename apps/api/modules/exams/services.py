@@ -257,9 +257,7 @@ def dashboard(user):
         objectives = [s["mean"] for s in metrics] if all(s["sample"] >= 5 for s in metrics) else []
         recalls = Recall.objects.filter(evidence__item__attempt__enrollment=entry)
         evidence = list(observations(current).values_list("credit", "confidence"))
-        confidence = [
-            100 - abs(credit - level) for credit, level in evidence if level is not None
-        ]
+        confidence = [100 - abs(credit - level) for credit, level in evidence if level is not None]
         components = estimate(
             [100 * r["earned"] / r["possible"] for r in recent],
             objectives,

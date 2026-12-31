@@ -1,4 +1,4 @@
-# GDS Academy · Docker 0.3.0
+# GDS Academy · Docker 0.4.0
 
 **Linux amd64** · **Execução local** · **Cinco imagens incluídas**
 
@@ -16,7 +16,7 @@ Use Linux x86-64 ou Ubuntu no WSL, com Python 3.10+, Docker Engine, Compose v2 c
 python3 instalar.py demo
 ```
 
-Abra [127.0.0.1 na porta 8082](http://127.0.0.1:8082/) e selecione **Explorar demonstração**. Há dois livros de exemplo, seis lições e 80 questões fictícias. Abra uma seção, faça uma anotação e retorne à trilha. Na prova de capítulo, são 20 decisões. A aprovação exige mais de 1.600 dos 2.000 pontos. Após a entrega, confira as justificativas e abra o caderno de erros.
+Abra [127.0.0.1 na porta 8082](http://127.0.0.1:8082/) e use **aluno** como usuário e senha. O curso Security+ reúne 5 capítulos, 20 aulas e 200 questões fictícias. O botão **Explorar demonstração** inicia a experiência temporária da cooperativa Ipê. Mantenha o ambiente restrito à máquina local. Abra uma seção, faça uma anotação e retorne à trilha. Na prova de capítulo, são 20 decisões. A aprovação exige mais de 1.600 dos 2.000 pontos. Após a entrega, confira as justificativas e abra o caderno de erros.
 
 **Instalação privada vazia** · Em outra extração, com porta livre, execute
 

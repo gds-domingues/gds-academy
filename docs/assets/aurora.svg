@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="name desc">
+  <title id="name">GDS Academy · Security+ SY0-701</title>
+  <desc id="desc">Uma janela de computador apresenta a cooperativa Aurora, com o sol listrado sobre a cidade e uma grade em perspectiva.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#120e37"/><stop offset=".47" stop-color="#5b217c"/><stop offset=".72" stop-color="#ec4c9d"/><stop offset=".73" stop-color="#291752"/><stop offset="1" stop-color="#0d0d30"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff997"/><stop offset=".5" stop-color="#ff9362"/><stop offset="1" stop-color="#fe3aa9"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop offset=".39" stop-color="#0e0d2b"/><stop offset=".68" stop-color="#0e0d2b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar">
+      <stop stop-color="#3827aa"/><stop offset=".79" stop-color="#a82db2"/><stop offset="1" stop-color="#ff6c99"/>
+    </linearGradient>
+    <mask id="stripes"><rect width="1200" height="370" fill="white"/><path d="M770 126h315v2H770ZM770 143h315v3H770ZM770 160h315v4H770ZM770 177h315v5H770ZM770 194h315v6H770ZM770 211h315v7H770ZM770 228h315v8H770ZM770 245h315v9H770Z"/></mask>
+    <path id="spark" d="M0-8V8M-8 0H8" stroke="#e1fcff" stroke-width="3"/>
+  </defs>
+  <rect width="1200" height="370" fill="url(#sky)"/>
+  <circle cx="933" cy="173" r="105" fill="url(#sun)" mask="url(#stripes)"/>
+  <g fill="#91f8ff">
+    <use href="#spark" x="762" y="103"/><use href="#spark" x="1076" y="79"/><use href="#spark" x="1141" y="111"/>
+    <path d="M722 146h4v4h-4zM801 76h4v4h-4zM1109 128h4v4h-4zM1050 107h4v4h-4zM703 87h4v4h-4z"/>
+  </g>
+  <path fill="#130f38" d="M645 261V237h27V261ZM675 261V215h27V261ZM705 261V229h27V261ZM735 261V186h27V261ZM765 261V200h27V261ZM795 261V147h27V261ZM825 261V179h27V261ZM855 261V205h27V261ZM885 261V223h27V261ZM915 261V211h27V261ZM945 261V227h27V261ZM975 261V241h27V261ZM1005 261V225h27V261ZM1035 261V193h27V261ZM1065 261V176h27V261ZM1095 261V141h27V261ZM1125 261V163h27V261ZM1155 261V197h27V261ZM1185 261V170h27V261ZM803 151v-25h3v25M1105 150v-34h3v34M1127 172v-31h3v31"/>
+  <path stroke="#ee76cd" stroke-width="4" d="M662 247h5M692 225h5M681 237h5M722 251h5M752 208h5M741 220h5M752 232h5M741 244h5M782 222h5M771 234h5M782 246h5M812 169h5M801 181h5M812 193h5M801 205h5M812 229h5M801 241h5M812 253h5M842 189h5M831 201h5M842 213h5M831 225h5M842 249h5M861 215h5M872 227h5M861 239h5M902 233h5M891 245h5M932 221h5M921 233h5M962 237h5M951 249h5M992 251h5M1022 235h5M1011 247h5M1052 215h5M1041 227h5M1052 239h5M1041 251h5M1082 186h5M1071 198h5M1082 222h5M1071 234h5M1082 246h5M1101 151h5M1112 163h5M1101 175h5M1112 199h5M1101 211h5M1112 223h5M1101 235h5M1142 173h5M1131 185h5M1142 209h5M1131 221h5M1142 233h5M1131 245h5M1172 207h5M1161 219h5M1172 243h5M1202 180h5M1191 192h5M1202 204h5M1191 216h5M1202 240h5M1191 252h5"/>
+  <path stroke="#ab58ff" stroke-width="1.5" fill="none" d="M935 261L111 369M935 261L214 369M935 261L317 369M935 261L420 369M935 261L523 369M935 261L626 369M935 261L729 369M935 261L832 369M935 261L935 369M935 261L1038 369M935 261L1141 369M935 261L1244 369M935 261L1347 369M935 261L1450 369M935 261L1553 369M935 261L1656 369M935 261L1759 369M0 272H1200M0 286H1200M0 309H1200M0 346H1200"/>
+  <path stroke="#55e6ef" stroke-width="3" d="M0 261H1200"/>
+  <rect width="1200" height="370" fill="url(#shade)"/>
+  <rect width="1200" height="42" fill="url(#bar)"/>
+  <path fill="none" stroke="#cfc9ff" stroke-width="5" d="M2 2H1198V368H2Z"/>
+  <g font-family="Consolas,monospace" font-weight="bold">
+    <text x="23" y="29" font-size="21" fill="white">GDS ACADEMY.EXE</text>
+    <path fill="#ede9ff" d="M1086 10h27v24h-27zM1119 10h27v24h-27zM1152 10h27v24h-27z"/>
+    <path fill="none" stroke-width="3" stroke="#312455" d="M1093 27h13M1126 15h13v13h-13zM1159 15l13 13M1172 15l-13 13"/>
+    <text x="59" y="104" font-size="21" fill="#ff87c5" letter-spacing="3">TREINAMENTO  /  SY0-701</text>
+    <text x="59" y="305" font-size="23" fill="#67f4ea">05 CAPÍTULOS   /   20 AULAS   /   200 QUESTÕES</text>
+  </g>
+  <text x="49" y="215" font-family="Verdana,DejaVu Sans,sans-serif" font-weight="bold" font-size="116" fill="#faf8ff" letter-spacing="-6">Security<tspan fill="#67f4ea">+</tspan></text>
+  <path stroke="#ff69b4" stroke-width="5" d="M60 251H174"/>
+</svg>

@@ -1,5 +1,18 @@
 # GDS Academy · Histórico de versões
 
+## v0.4.0 · Security+ na Cooperativa Aurora
+
+- Curso público e independente de preparação para Security+ SY0-701 com cinco capítulos, 20 aulas e 200 decisões em cenários fictícios. Cada alternativa tem justificativa e cada questão remete a uma aula.
+- Conta de teste `aluno` / `aluno` matriculada na trilha, com progresso persistente e acesso exclusivo de estudante. O perfil público exige modo de demonstração e uma única organização ativa de demonstração.
+- O comando `python3 scripts/demo.py` cria a instalação local, verifica os serviços e prepara o catálogo. Os exemplos anteriores e o modo visitante continuam disponíveis.
+- Indicador de progresso por capítulo e referências sem número de página para aulas digitais.
+
+### Atualização da demonstração
+
+Faça backup e atualize o código na pasta da demonstração. Preserve `.env`, `secrets/` e os volumes. Execute `python3 scripts/demo.py` na raiz, com o mesmo projeto Compose. A atualização aplica a migração de contas e exige novo login para sessões antigas. A carga preserva as tentativas e não troca a senha de uma conta preexistente. Se houver outra conta chamada `aluno`, use um projeto de teste separado.
+
+A conta com senha pública é exclusiva do ambiente de testes. Para instalações privadas, siga o [guia de atualização](docs/runbook/atualizacao.md) sem executar a carga de demonstração.
+
 ## v0.3.0 · Nova experiência de estudo
 
 - Nova identidade visual em pixel art, temas claro e escuro, navegação responsiva e atalhos para retomar a atividade.

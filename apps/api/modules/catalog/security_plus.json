@@ -1,0 +1,872 @@
+[
+  {
+    "title": "Conceitos gerais de segurança",
+    "summary": "O portal da cooperativa Aurora acaba de abrir. Proteja cadastros, organize acessos e planeje mudanças sem perder o histórico.",
+    "lessons": [
+      {
+        "name": "O que precisa ser protegido?",
+        "lead": "Na abertura das inscrições, dois problemas parecem iguais para o suporte. Um associado vê o saldo de outra pessoa. Outro vê o próprio saldo, mas com um lançamento errado. A primeira falha exige restringir a leitura. A segunda exige reconstruir o que mudou.",
+        "tip": "Antes de selecionar uma ferramenta, diga em voz alta o que se pretende impedir. Uma cópia disponível pode continuar incorreta.",
+        "decisions": [
+          [
+            "14235",
+            "Restringir a visualização aos titulares",
+            "A confidencialidade limita quem consegue ler o dado.",
+            "O extrato está correto, mas aparece para outros associados.",
+            "Qualquer atendente consegue consultar laudos fora da sua carteira."
+          ],
+          [
+            "25413",
+            "Conferir a integridade com uma referência confiável",
+            "Uma comparação com a versão aprovada ajuda a detectar alterações indevidas.",
+            "O valor de uma fatura pode ter mudado após a aprovação.",
+            "Um arquivo recebido tem o nome certo, mas pode diferir da cópia oficial."
+          ],
+          [
+            "32514",
+            "Acionar a redundância do serviço",
+            "Outra instância saudável pode manter o atendimento quando a principal falha.",
+            "O servidor principal parou e as consultas precisam continuar agora.",
+            "Uma pane local interrompe as reservas, mas há outra região pronta para operar."
+          ],
+          [
+            "41523",
+            "Validar a identidade de quem solicita acesso",
+            "A autenticação verifica quem está se apresentando antes de liberar recursos.",
+            "Um telefonema pede a troca de endereço e ninguém sabe quem está na linha.",
+            "O portal precisa distinguir o titular de alguém que conhece apenas seu número de cadastro."
+          ],
+          [
+            "52413",
+            "Preservar o comprovante de aprovação assinado e verificável",
+            "O comprovante vincula uma decisão a seu responsável e permite apurar uma contestação.",
+            "Uma diretora contesta ter autorizado uma transferência. É preciso comprovar a autoria.",
+            "Uma auditoria exige evidência verificável de quem aceitou os termos do contrato."
+          ]
+        ]
+      },
+      {
+        "name": "Controles antes, durante e depois",
+        "lead": "A equipe quer reduzir alterações de cadastro sem autorização. Um cartaz pode dissuadir, um bloqueio pode impedir, um alerta pode detectar e uma restauração pode corrigir. O momento em que o controle age define sua utilidade.",
+        "tip": "Teste cada medida com um exemplo de falha e identifique se ela evita o evento ou reduz o impacto posterior.",
+        "decisions": [
+          [
+            "15243",
+            "Bloquear mudanças sem aprovação prévia",
+            "A verificação preventiva impede a gravação antes que o dano aconteça.",
+            "O sistema deve impedir a gravação de um pagamento sem aval.",
+            "Uma regra precisa barrar o envio de contratos não aprovados."
+          ],
+          [
+            "21534",
+            "Alertar sobre alterações fora do horário",
+            "O alerta detecta atividade e permite investigar sem bloquear operações legítimas.",
+            "O plantão precisa perceber de imediato edições noturnas, inclusive as permitidas.",
+            "A direção quer observar mudanças aos domingos sem interromper o serviço."
+          ],
+          [
+            "35124",
+            "Restaurar a versão válida após conter o incidente",
+            "A medida corretiva recupera o estado conhecido depois do dano.",
+            "Uma alteração inválida já foi contida, mas os dados continuam incorretos.",
+            "O endereço errado permanece no cadastro depois de revogado o acesso indevido."
+          ],
+          [
+            "41253",
+            "Exibir um aviso de monitoramento autorizado",
+            "O aviso atua como dissuasão ao informar que as ações serão registradas.",
+            "A empresa quer desencorajar o uso indevido antes de abrir a sessão.",
+            "A portaria deseja dissuadir consultas impróprias informando que há registro das ações."
+          ],
+          [
+            "51234",
+            "Exigir dupla conferência manual até o reparo",
+            "A conferência compensa temporariamente a falta de uma barreira automática.",
+            "O validador está em manutenção e pagamentos essenciais precisam seguir com controle equivalente.",
+            "A automação de revisão ficará indisponível amanhã e a operação não pode parar."
+          ]
+        ]
+      },
+      {
+        "name": "Identidades e responsabilidades",
+        "lead": "Uma nova analista precisa consultar relatórios sem poder alterar pagamentos. Na mesma semana, uma funcionária muda de área e um fornecedor termina o contrato. Conceder acesso é só uma parte do ciclo de identidade.",
+        "tip": "Registre o dono do acesso, a tarefa permitida e a data de revisão. Diferencie comprovar identidade de conceder permissão.",
+        "decisions": [
+          [
+            "13524",
+            "Aplicar o menor privilégio",
+            "Uma função limitada à tarefa reduz permissões desnecessárias.",
+            "A estagiária só consulta o catálogo, mas recebeu permissão para apagá-lo.",
+            "O novo painel exige leitura de um único relatório e a equipe propõe acesso de administrador."
+          ],
+          [
+            "21345",
+            "Separar solicitação e aprovação",
+            "Pessoas distintas reduzem o risco de uma única conta concluir uma operação indevida.",
+            "O mesmo funcionário cadastra um favorecido e aprova seu pagamento.",
+            "Uma pessoa consegue criar e validar o próprio reembolso."
+          ],
+          [
+            "31542",
+            "Recertificar permissões com os responsáveis",
+            "A revisão confirma se acessos acumulados continuam necessários.",
+            "Após diversas promoções, ninguém sabe se os privilégios antigos ainda fazem sentido.",
+            "A auditoria trimestral exige que os gestores confirmem os direitos de cada equipe."
+          ],
+          [
+            "45132",
+            "Revogar contas e sessões no desligamento",
+            "Encerrar as sessões e o acesso impede a continuidade após o fim do vínculo.",
+            "O contrato acabou hoje e ainda há sessões abertas.",
+            "Um funcionário desligado permanece conectado ao painel corporativo."
+          ],
+          [
+            "51432",
+            "Exigir autenticação com fatores independentes",
+            "Um segundo fator de categoria diferente reduz a dependência de uma senha.",
+            "Conhecer a senha ainda basta para entrar no portal sensível.",
+            "O acesso remoto requer uma prova adicional de posse além da credencial memorizada."
+          ]
+        ]
+      },
+      {
+        "name": "Mudanças com retorno seguro",
+        "lead": "Uma atualização altera o cálculo de descontos. Um teste pode demonstrar que o cálculo funciona e ainda assim não mostrar se o suporte terá tempo de responder. Uma mudança previsível combina evidência técnica, autorização e um plano para voltar.",
+        "tip": "Um plano de retorno precisa de um limite de erro observável, de alguém com poder de decisão e de uma versão conhecida.",
+        "decisions": [
+          [
+            "12543",
+            "Levantar dependências e impacto",
+            "O mapa mostra quem depende do componente e o que pode ser afetado.",
+            "Ninguém sabe quais integrações usam a rotina que será desativada.",
+            "A equipe não conhece os departamentos afetados pela troca do serviço."
+          ],
+          [
+            "25134",
+            "Ensaiar em ambiente representativo",
+            "O ensaio revela incompatibilidades sem expor a operação real.",
+            "A nova versão ainda não foi testada com os formatos usados em produção.",
+            "A correção funciona isoladamente, mas ninguém validou o fluxo de compra inteiro."
+          ],
+          [
+            "31524",
+            "Obter autorização formal e agendar a janela",
+            "A decisão registrada coordena os responsáveis e o período aceito para interrupção.",
+            "Testes terminaram, porém ninguém autorizou parar o serviço.",
+            "A troca depende do aceite do gestor e de um horário combinado com o atendimento."
+          ],
+          [
+            "45213",
+            "Executar a reversão planejada",
+            "Quando o limite acordado é ultrapassado, retornar à versão estável reduz o impacto.",
+            "A implantação ultrapassou o limite de falhas que exige retorno imediato.",
+            "O novo módulo interrompe vendas e a regra de reversão já foi acionada."
+          ],
+          [
+            "52143",
+            "Validar indicadores e registrar o resultado",
+            "A conferência posterior compara o comportamento atual com a linha de base e documenta a mudança.",
+            "A implantação terminou sem erros aparentes. Falta demonstrar o resultado obtido.",
+            "O serviço voltou após a manutenção e o chamado precisa de evidência para fechamento."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Ameaças, vulnerabilidades e mitigação",
+    "summary": "As mensagens suspeitas aumentaram. Aprenda a reconhecer sinais, avaliar a exposição e escolher medidas proporcionais.",
+    "lessons": [
+      {
+        "name": "Mensagens que pressionam",
+        "lead": "Um fornecedor solicita uma mudança na conta de recebimento. A mensagem parece habitual, mas o contato sugerido leva à própria pessoa que fez o pedido. Uma confirmação útil precisa ser independente da solicitação.",
+        "tip": "Nunca use os dados de contato enviados na mensagem como única forma de validar uma alteração financeira.",
+        "decisions": [
+          [
+            "12534",
+            "Confirmar pelo canal cadastrado antes de qualquer mudança",
+            "O contato obtido de fonte independente ajuda a verificar a legitimidade do pedido.",
+            "Uma mensagem solicita nova conta bancária antes do pagamento de hoje.",
+            "O diretor pede por mensagem uma exceção financeira urgente e ainda não houve ação."
+          ],
+          [
+            "21543",
+            "Reportar a mensagem suspeita pelo canal de segurança",
+            "A equipe pode analisar a mensagem original e proteger outros destinatários.",
+            "Você recebeu uma cobrança falsa, não interagiu e precisa encaminhar a ocorrência para análise.",
+            "Um convite fraudulento chegou ao setor. A equipe de segurança precisa receber o original."
+          ],
+          [
+            "35421",
+            "Acionar o procedimento de comprometimento de conta",
+            "Uma credencial já exposta requer resposta imediata, incluindo invalidação de acessos.",
+            "Um colaborador informou a senha em uma página que descobriu ser falsa.",
+            "Uma funcionária aprovou uma entrada desconhecida e agora vê atividade que não reconhece."
+          ],
+          [
+            "42153",
+            "Ajustar a filtragem de mensagens com base nos indicadores confirmados",
+            "A filtragem central reduz a entrega de novas cópias conhecidas.",
+            "A análise terminou e o objetivo é reter novas cópias da campanha antes da entrega.",
+            "O provedor confirmou uma campanha em massa. A equipe quer reduzir a entrada automática dessas mensagens."
+          ],
+          [
+            "51243",
+            "Treinar a equipe com exemplos e retorno orientado",
+            "A aprendizagem ensina a reconhecer sinais em mensagens futuras, inclusive inéditas.",
+            "As simulações revelam que o setor não reconhece pressão por urgência.",
+            "A integração de novos colaboradores precisa ensinar a identificar pedidos de sigilo indevidos."
+          ]
+        ]
+      },
+      {
+        "name": "Priorizar correções",
+        "lead": "Dois sistemas têm o mesmo alerta. Um está isolado em laboratório e o outro processa pedidos externos. A gravidade técnica é só um dos critérios. Considere exposição, criticidade, evidência de uso indevido e controles já existentes.",
+        "tip": "Ao adiar uma correção, identifique o responsável, o prazo e o controle que reduz o risco enquanto isso.",
+        "decisions": [
+          [
+            "12534",
+            "Confirmar inventário, versão e exposição",
+            "Sem saber onde a condição existe, a equipe pode priorizar o ativo errado.",
+            "O boletim cita um produto e a equipe ainda desconhece quais instalações são afetadas.",
+            "O relatório parece antigo e não identifica se o servidor segue exposto."
+          ],
+          [
+            "25134",
+            "Priorizar o serviço crítico exposto com evidência de exploração em circulação",
+            "Exposição relevante e uso comprovado da falha elevam a urgência em relação a casos isolados.",
+            "Há uma única janela e uma falha explorada em circulação afeta o portal externo de pagamentos.",
+            "Um sistema público vital apresenta risco imediato e compete com um alerta teórico em laboratório."
+          ],
+          [
+            "32514",
+            "Aplicar restrição temporária à funcionalidade afetada",
+            "Um controle compensatório reduz a exposição enquanto a correção definitiva não existe.",
+            "O fornecedor ainda prepara o reparo e uma função opcional pode ficar indisponível.",
+            "Uma dependência impede corrigir hoje. A área afetada pode ser limitada sem parar o atendimento."
+          ],
+          [
+            "42135",
+            "Validar a correção após a implantação",
+            "A confirmação posterior demonstra que a condição foi resolvida e o serviço segue funcional.",
+            "A atualização consta como instalada e falta confirmar se resolveu o problema.",
+            "O chamado está prestes a fechar e exige evidência do estado corrigido."
+          ],
+          [
+            "51324",
+            "Registrar a exceção com aceite, responsável e vencimento",
+            "Uma decisão formal permite revisar o risco residual dentro de prazo definido.",
+            "A mitigação provisória já existe, mas falta formalizar quem assumiu o risco até a próxima janela.",
+            "O negócio aceitou adiar a mudança e a auditoria exige rastreabilidade dessa decisão."
+          ]
+        ]
+      },
+      {
+        "name": "Sinais em estações de trabalho",
+        "lead": "Um alerta isolado é uma pista. Vários sinais coerentes podem justificar uma medida imediata. Diferencie observar, conter, preservar, remover a causa e voltar a operar.",
+        "tip": "Defina o objetivo imediato. Uma restauração cedo demais pode destruir evidências ou devolver o problema ao ambiente.",
+        "decisions": [
+          [
+            "13245",
+            "Correlacionar o alerta com eventos de outras fontes",
+            "O cruzamento permite distinguir uma anomalia de uma tarefa legítima.",
+            "Há apenas um alerta de baixa confiança durante uma manutenção autorizada.",
+            "Um pico isolado coincide com o horário de cópia e ainda não há outros sinais."
+          ],
+          [
+            "23145",
+            "Isolar o equipamento afetado de forma controlada",
+            "A contenção limita a propagação enquanto preserva condições para investigação.",
+            "Um equipamento continua alterando pastas compartilhadas sem autorização.",
+            "A atividade danosa está confirmada e ameaça outros equipamentos conectados."
+          ],
+          [
+            "31245",
+            "Preservar os registros relevantes com cadeia de custódia",
+            "Documentar coleta e acesso protege a confiabilidade da evidência.",
+            "A estação já está isolada e os registros precisam sustentar uma investigação formal.",
+            "O jurídico solicitou preservação antes de qualquer intervenção no equipamento contido."
+          ],
+          [
+            "42351",
+            "Remover a causa identificada e corrigir a configuração",
+            "A erradicação trata o fator que permitiria a recorrência.",
+            "A coleta terminou e o componente indevido identificado ainda está presente.",
+            "O equipamento está contido e uma configuração insegura conhecida precisa ser eliminada antes do retorno."
+          ],
+          [
+            "54132",
+            "Recuperar a partir de estado confiável e acompanhar o retorno",
+            "A recuperação controlada prioriza serviço íntegro e detecção de recorrência.",
+            "A causa foi eliminada e a equipe precisa devolver a estação ao atendimento.",
+            "A análise terminou, os controles foram corrigidos e falta restabelecer os dados válidos."
+          ]
+        ]
+      },
+      {
+        "name": "Reduzir a superfície de exposição",
+        "lead": "Uma unidade abre com dezenas de equipamentos configurados de fábrica. Serviços sem uso, privilégios amplos e programas desconhecidos criam riscos diferentes. A intervenção mais útil age diretamente sobre a condição observada.",
+        "tip": "Registre a configuração aprovada e compare-a ao estado real após cada alteração.",
+        "decisions": [
+          [
+            "13425",
+            "Desativar serviços desnecessários",
+            "Retirar funções sem uso elimina pontos de exposição dispensáveis.",
+            "Um servidor de impressão ainda oferece vários serviços que ninguém utiliza.",
+            "Uma máquina dedicada mantém funções de compartilhamento sem finalidade."
+          ],
+          [
+            "25134",
+            "Substituir credenciais de fábrica por credenciais únicas",
+            "Segredos exclusivos evitam que uma credencial padrão permaneça válida em toda a frota.",
+            "Equipamentos novos chegaram com a mesma senha fornecida pelo fabricante.",
+            "A instalação terminou sem trocar as credenciais iniciais dos aparelhos."
+          ],
+          [
+            "31425",
+            "Aplicar uma lista de aplicações permitidas",
+            "A política limita a execução aos programas aprovados para a tarefa.",
+            "Os terminais devem executar apenas o aplicativo de atendimento e seus componentes.",
+            "A cooperativa precisa impedir o uso de programas fora de um catálogo autorizado."
+          ],
+          [
+            "41352",
+            "Separar os dispositivos em uma zona de rede restrita",
+            "A segmentação limita as comunicações que os dispositivos podem estabelecer.",
+            "Sensores antigos precisam operar sem acesso aos sistemas financeiros.",
+            "Os visitantes usam equipamentos pessoais e devem permanecer fora da rede interna."
+          ],
+          [
+            "52134",
+            "Comparar periodicamente o estado com a configuração aprovada",
+            "Verificar desvios revela mudanças acumuladas após a instalação segura.",
+            "A equipe quer detectar se ajustes seguros voltam ao padrão após reinicializações.",
+            "As filiais receberam a mesma configuração, mas o gestor precisa descobrir divergências ao longo do tempo."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Arquitetura de segurança",
+    "summary": "A Aurora vai abrir uma filial. Desenhe limites de confiança, proteja os dados e escolha como manter o serviço disponível.",
+    "lessons": [
+      {
+        "name": "Zonas e limites de confiança",
+        "lead": "A filial oferece acesso sem fio aos visitantes e usa sensores para controlar temperatura. A equipe financeira opera no mesmo prédio. Estar perto fisicamente não justifica compartilhar todas as permissões de rede.",
+        "tip": "Desenhe os fluxos com origem, destino e motivo. Uma fronteira sem uma regra de passagem bem definida não explica o que está protegido.",
+        "decisions": [
+          [
+            "14235",
+            "Separar convidados da rede corporativa",
+            "O isolamento impede que o acesso público forneça uma rota direta para sistemas internos.",
+            "O Wi-Fi do saguão precisa dar acesso à internet sem alcançar impressoras internas.",
+            "Visitantes participarão de um evento e não podem alcançar a rede da equipe."
+          ],
+          [
+            "24135",
+            "Intermediar o acesso público em uma zona de perímetro",
+            "Uma camada dedicada recebe as solicitações externas e limita o contato com a rede interna.",
+            "Um portal precisa atender a internet sem colocar o servidor público na rede dos funcionários.",
+            "A filial quer separar a camada pública da aplicação dos servidores internos."
+          ],
+          [
+            "34521",
+            "Avaliar identidade e contexto a cada solicitação",
+            "A decisão considera usuário, dispositivo e risco em vez de confiar apenas na localização.",
+            "A rede interna ainda é tratada como prova suficiente de confiança para ler dados sensíveis.",
+            "O acesso ao cadastro deve considerar a identidade e a conformidade atual do dispositivo."
+          ],
+          [
+            "41235",
+            "Permitir apenas os fluxos documentados entre zonas",
+            "Regras explícitas reduzem comunicações laterais desnecessárias.",
+            "Zonas já existem, mas hoje qualquer serviço consegue falar com todos os outros.",
+            "O servidor de relatórios precisa consultar uma única base e os demais destinos devem ficar bloqueados."
+          ],
+          [
+            "53412",
+            "Registrar e acompanhar os fluxos entre segmentos",
+            "A visibilidade permite confirmar quais comunicações atravessam os limites.",
+            "As regras estão em vigor e a auditoria precisa de um histórico das comunicações entre setores.",
+            "A equipe quer medir quais caminhos entre zonas deixaram de ser utilizados."
+          ]
+        ]
+      },
+      {
+        "name": "Dados em cada etapa",
+        "lead": "Um relatório sai do sistema financeiro, atravessa uma conexão e termina no notebook de um gestor. A proteção adequada muda ao longo desse percurso. O relatório também pode ter campos que o destinatário não precisa receber.",
+        "tip": "Classifique o dado e identifique seu estado antes de escolher o controle. Proteger o transporte não determina quem poderá ler o arquivo salvo.",
+        "decisions": [
+          [
+            "12435",
+            "Proteger o canal com TLS e validar o certificado",
+            "O canal autenticado protege o tráfego entre as pontas da conexão.",
+            "Os relatórios precisam atravessar um enlace compartilhado com confidencialidade.",
+            "O aplicativo precisa confirmar a identidade do serviço remoto durante a transmissão."
+          ],
+          [
+            "21345",
+            "Cifrar o armazenamento do dispositivo",
+            "O controle protege arquivos em repouso contra leitura direta do disco extraviado.",
+            "A maior preocupação é o acesso ao disco de um notebook perdido enquanto desligado.",
+            "Os discos retirados de servidores podem sair fisicamente do controle da organização."
+          ],
+          [
+            "34125",
+            "Mascarar os campos sensíveis na apresentação",
+            "A visualização parcial reduz exposição sem retirar a informação necessária ao atendimento.",
+            "O atendente só precisa ver os quatro últimos dígitos do cadastro.",
+            "A tela compartilhada precisa ocultar parte do identificador sem mudar o dado original."
+          ],
+          [
+            "43512",
+            "Substituir identificadores por tokens com referência protegida",
+            "O sistema passa a operar com substitutos e mantém a associação em um serviço separado.",
+            "O sistema de vendas precisa referenciar um pagamento sem armazenar o número original.",
+            "As filiais devem usar códigos substitutos que apenas um serviço autorizado possa relacionar ao dado real."
+          ],
+          [
+            "53421",
+            "Eliminar dados cujo prazo terminou e cuja guarda não é mais exigida",
+            "O descarte autorizado reduz o volume de informação mantida sem finalidade.",
+            "As cópias de cadastros vencidos não têm mais obrigação de retenção nem bloqueio legal.",
+            "O projeto terminou e o plano aprovado exige a remoção dos dados temporários."
+          ]
+        ]
+      },
+      {
+        "name": "Recuperação e disponibilidade",
+        "lead": "Uma queda começa às 14h e o último ponto recuperável é das 13h45. A perda potencial de dados é de quinze minutos. O tempo até voltar a atender é outra medida. O negócio deve definir os limites das duas.",
+        "tip": "O RPO orienta a frequência de proteção dos dados. O RTO orienta o prazo de recuperação da operação.",
+        "decisions": [
+          [
+            "12453",
+            "Definir o objetivo de ponto de recuperação, RPO",
+            "O RPO expressa a perda de dados tolerável em unidades de tempo.",
+            "O conselho precisa dizer quantos minutos de transações pode perder.",
+            "A política de cópias depende da idade máxima aceitável dos dados recuperados."
+          ],
+          [
+            "21534",
+            "Definir o objetivo de tempo de recuperação, RTO",
+            "O RTO estabelece em quanto tempo a função precisa voltar a operar.",
+            "O atendimento pode ficar parado por até duas horas. Qual parâmetro documenta esse limite?",
+            "A direção quer estabelecer o prazo máximo para restabelecer o portal."
+          ],
+          [
+            "35241",
+            "Manter instâncias redundantes com transferência de serviço",
+            "A redundância permite assumir a carga após falha de uma instância.",
+            "A operação precisa continuar mesmo se uma das duas máquinas parar.",
+            "O serviço deve trocar automaticamente para uma instância saudável durante uma pane."
+          ],
+          [
+            "45132",
+            "Manter uma cópia protegida contra alterações e separada do ambiente principal",
+            "Uma cópia independente reduz a chance de o mesmo evento destruir os dados e o backup.",
+            "A equipe teme que uma alteração destrutiva seja replicada para todas as cópias online.",
+            "Um incidente envolvendo a administração do ambiente principal não pode apagar a última cópia válida."
+          ],
+          [
+            "54213",
+            "Executar e cronometrar um teste de restauração",
+            "O teste demonstra se os dados podem ser usados e quanto tempo o retorno demanda.",
+            "Há cópias e metas definidas, mas ninguém demonstrou a recuperação completa.",
+            "O relatório de backup indica sucesso e a auditoria exige prova de que o serviço volta no prazo."
+          ]
+        ]
+      },
+      {
+        "name": "Responsabilidade na nuvem",
+        "lead": "O provedor mantém a infraestrutura da aplicação, enquanto a Aurora configura usuários e permissões. A divisão exata depende do contrato e do modelo de serviço. Um serviço gerenciado ainda exige decisões do cliente.",
+        "tip": "Descreva cada tarefa com um responsável, uma evidência e uma frequência. Confirme a divisão no contrato antes de presumir que o provedor assumiu uma atividade.",
+        "decisions": [
+          [
+            "12543",
+            "Documentar a divisão de responsabilidades com o provedor",
+            "A matriz explicita quem executa e quem verifica cada controle.",
+            "A equipe e o fornecedor acreditam que o outro cuida da atualização do sistema.",
+            "O contrato mudou e há dúvidas sobre quem protege cada camada."
+          ],
+          [
+            "24135",
+            "Revisar as permissões do armazenamento em nuvem",
+            "A configuração de acesso define quem consegue ler ou alterar os objetos.",
+            "Um contêiner destinado ao financeiro permite leitura pública.",
+            "Arquivos de uma equipe estão visíveis a todos os usuários do ambiente."
+          ],
+          [
+            "31425",
+            "Restringir a localização dos dados às regiões autorizadas",
+            "Escolher as regiões de processamento e cópia atende ao limite geográfico especificado.",
+            "O acordo exige que as cópias permaneçam em regiões previamente aprovadas.",
+            "A replicação automática envia arquivos a uma localidade fora da política interna."
+          ],
+          [
+            "42513",
+            "Centralizar e proteger os registros administrativos",
+            "A trilha de auditoria permite atribuir mudanças de configuração a uma identidade.",
+            "O gestor precisa identificar quem tornou um diretório público ontem.",
+            "A investigação exige reconstruir as ações realizadas no console do provedor."
+          ],
+          [
+            "51342",
+            "Testar a exportação e a portabilidade dos dados",
+            "Um ensaio de saída demonstra se a organização consegue recuperar e reutilizar o acervo em outro serviço.",
+            "O contrato está terminando e a cooperativa precisa demonstrar que consegue mudar de fornecedor.",
+            "O plano de saída existe, mas os arquivos exportados ainda não foram validados na plataforma de destino."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Operações de segurança",
+    "summary": "Assuma o plantão da Aurora. Use registros, prioridades e procedimentos para decidir o que fazer diante de um alerta.",
+    "lessons": [
+      {
+        "name": "Da origem ao alerta",
+        "lead": "Um painel apresenta eventos de três filiais. Os relógios divergem, uma das fontes parou de enviar dados e uma regra gera alarmes em toda manutenção. Cada problema afeta uma etapa diferente da análise.",
+        "tip": "Antes de ajustar o alerta, confirme que os eventos chegam, que os campos são comparáveis e que a linha do tempo faz sentido.",
+        "decisions": [
+          [
+            "14235",
+            "Restabelecer a coleta da fonte ausente",
+            "Sem entrada de dados, o painel não consegue representar os eventos daquela origem.",
+            "O painel não recebe eventos de uma filial desde a troca do coletor.",
+            "Uma aplicação produz registros locais, mas nenhum deles chega à central."
+          ],
+          [
+            "21435",
+            "Sincronizar os relógios e normalizar os fusos",
+            "Uma base de tempo comum permite ordenar eventos de origens diferentes.",
+            "Um acesso aparece no sistema de destino antes de ter começado na origem.",
+            "A equipe precisa reconstruir a sequência de eventos registrados em três fusos horários."
+          ],
+          [
+            "34125",
+            "Normalizar os campos antes de correlacionar",
+            "O mapeamento torna comparáveis dados que representam a mesma entidade.",
+            "O mesmo identificador chega em campos com nomes incompatíveis.",
+            "Uma mudança no formato do fornecedor fez o painel interpretar o nome da conta como endereço."
+          ],
+          [
+            "43512",
+            "Correlacionar os eventos por conta, dispositivo e horário",
+            "O cruzamento de sinais transforma registros isolados em uma sequência investigável.",
+            "Os campos já estão padronizados. É preciso saber se dois alertas pertencem à mesma sessão.",
+            "A equipe quer associar uma entrada incomum à alteração de privilégios que ocorreu logo depois."
+          ],
+          [
+            "54321",
+            "Ajustar a regra com critérios restritos e verificar a cobertura",
+            "Um ajuste específico reduz falsos positivos sem silenciar atividades fora do padrão conhecido.",
+            "Uma tarefa legítima confirmada gera o mesmo alerta em todas as janelas autorizadas.",
+            "Uma regra sinaliza cópias programadas e é preciso reduzir o ruído preservando os demais eventos."
+          ]
+        ]
+      },
+      {
+        "name": "A resposta a incidentes",
+        "lead": "Durante o plantão, a equipe recebe relatos de arquivos indisponíveis. Antes de declarar o retorno, os responsáveis precisam entender o impacto, limitar o dano, remover a causa e confirmar que a operação está estável.",
+        "tip": "A sequência pode exigir retornos a etapas anteriores. Registre a decisão, o responsável e a condição que permitirá seguir.",
+        "decisions": [
+          [
+            "12435",
+            "Classificar o incidente e estimar o alcance",
+            "A triagem dimensiona impacto e orienta a mobilização do time.",
+            "A central recebeu relatos vagos e precisa decidir a gravidade e quem acionar.",
+            "Ainda não se sabe quantas filiais foram afetadas nem quais serviços estão envolvidos."
+          ],
+          [
+            "21345",
+            "Conter a atividade em andamento",
+            "Interromper a expansão do incidente reduz novas perdas.",
+            "O diagnóstico inicial confirmou alterações em curso e a prioridade é limitar o alcance.",
+            "Uma sessão não autorizada continua movimentando dados. O objetivo imediato é interromper a atividade."
+          ],
+          [
+            "32415",
+            "Eliminar o componente causador e corrigir a condição de origem",
+            "A erradicação reduz a probabilidade de retorno do mesmo problema.",
+            "A atividade foi interrompida e a equipe já preservou as evidências. A causa ainda permanece.",
+            "O setor está isolado e o mecanismo responsável precisa ser removido antes da retomada."
+          ],
+          [
+            "43215",
+            "Retomar gradualmente e monitorar o serviço",
+            "A recuperação em etapas permite verificar estabilidade e detectar recaídas.",
+            "A causa foi removida e o sistema limpo passou pelos testes. Falta voltar a atender.",
+            "A equipe precisa reinserir servidores recuperados com observação de desempenho e integridade."
+          ],
+          [
+            "51432",
+            "Conduzir uma revisão pós-incidente com plano de melhorias",
+            "As lições aprendidas se tornam tarefas com responsáveis e prazos.",
+            "O serviço está estável há dias. A direção quer transformar as falhas de coordenação em melhorias.",
+            "O incidente foi encerrado e faltam ações para melhorar o roteiro do próximo plantão."
+          ]
+        ]
+      },
+      {
+        "name": "Evidências e investigação",
+        "lead": "Um arquivo foi recolhido para investigação. A equipe deve conseguir explicar o que recebeu, como preservou o conteúdo, quem teve acesso e quais atividades foram realizadas na análise.",
+        "tip": "Integridade e custódia respondem a perguntas diferentes. Uma verificação de conteúdo não identifica todas as pessoas que manusearam a evidência.",
+        "decisions": [
+          [
+            "13245",
+            "Definir a autorização e o escopo da coleta",
+            "A delimitação evita incluir material além da necessidade autorizada.",
+            "O pedido de coleta não informa quais sistemas podem ser examinados.",
+            "Antes da primeira coleta, duas equipes discordam sobre quais dados pessoais podem ser incluídos."
+          ],
+          [
+            "24315",
+            "Coletar primeiro as evidências voláteis dentro do escopo aprovado",
+            "Dados temporários podem desaparecer com a interrupção do equipamento.",
+            "A coleta está autorizada e informações de sessões ativas serão perdidas ao desligar a estação.",
+            "O sistema ainda funciona e há dados transitórios importantes que não estão no disco."
+          ],
+          [
+            "34521",
+            "Comparar o resumo de integridade com o valor registrado na coleta",
+            "A comparação indica se o conteúdo permaneceu igual ao da referência preservada.",
+            "O destinatário precisa confirmar se o arquivo mudou durante a transferência.",
+            "A investigação precisa verificar se uma cópia preserva os mesmos bytes do material recolhido."
+          ],
+          [
+            "43152",
+            "Documentar cada transferência na cadeia de custódia",
+            "Datas, responsáveis e recibos demonstram quem manteve a guarda da evidência.",
+            "O material passará do plantonista ao perito e a posse precisa ser rastreável.",
+            "Há registro de integridade, mas a auditoria pede a sequência de responsáveis pelo dispositivo."
+          ],
+          [
+            "53412",
+            "Analisar uma cópia de trabalho preservando o original",
+            "A cópia reduz a possibilidade de alterar o material de referência durante o exame.",
+            "A ferramenta de análise cria arquivos auxiliares e o original deve ficar intacto.",
+            "Dois analistas precisam trabalhar em paralelo sem modificar a evidência preservada."
+          ]
+        ]
+      },
+      {
+        "name": "Automação com limites",
+        "lead": "Uma regra automática pode resolver dezenas de chamados em minutos. Se a regra estiver errada, a mesma velocidade amplia o dano. Considere a confiança do sinal, o alcance da ação e a facilidade de desfazê-la.",
+        "tip": "Comece com observação, limite o impacto e exija decisão humana para ações com grande custo de reversão.",
+        "decisions": [
+          [
+            "12534",
+            "Executar primeiro em modo de simulação",
+            "Observar o resultado previsto sem alterar sistemas ajuda a encontrar erros de lógica.",
+            "Uma rotina recém-escrita ainda não foi comparada com chamados históricos.",
+            "A equipe quer medir quantas contas uma regra nova afetaria antes de ativá-la."
+          ],
+          [
+            "21435",
+            "Exigir aprovação humana para ações de alto impacto",
+            "Uma validação adicional reduz o risco de interromper um serviço essencial por engano.",
+            "A decisão automática pode interromper pagamentos e o sinal é de baixa confiança.",
+            "O roteiro sugere suspender uma conta crítica e a política exige confirmação do plantonista."
+          ],
+          [
+            "34512",
+            "Limitar o alcance e a taxa de execução",
+            "Um teto de ações restringe o impacto de um disparo incorreto em massa.",
+            "Um único alerta pode iniciar milhares de mudanças de uma vez.",
+            "A equipe quer impedir que uma falha de classificação afete todas as filiais no mesmo minuto."
+          ],
+          [
+            "43215",
+            "Preparar uma ação de reversão testada",
+            "A reversibilidade permite recuperar o estado anterior após uma execução inadequada.",
+            "A regra altera permissões e precisa oferecer uma forma segura de desfazer o lote.",
+            "A última simulação mostrou que restaurar as configurações antigas manualmente levaria dias."
+          ],
+          [
+            "51432",
+            "Registrar gatilho, decisão, responsável e resultado",
+            "Um histórico de execução torna a automação auditável.",
+            "O auditor precisa entender por que uma conta foi suspensa pela rotina ontem.",
+            "A equipe não consegue diferenciar intervenções manuais de mudanças automáticas em um incidente passado."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Gestão e supervisão da segurança",
+    "summary": "Apresente ao conselho da Aurora um plano de risco com responsáveis, evidências e critérios de acompanhamento.",
+    "lessons": [
+      {
+        "name": "Tratar o risco",
+        "lead": "Uma atividade custa mais para proteger do que o prejuízo previsto. Outra pode interromper o negócio. Nem todo risco recebe o mesmo tratamento. Uma decisão defensável depende do impacto, da probabilidade e da autoridade para assumir o risco residual.",
+        "tip": "Identifique o que mudou após a decisão. O risco pode ser reduzido, aceito, compartilhado ou eliminado pela interrupção da atividade.",
+        "decisions": [
+          [
+            "12543",
+            "Avaliar probabilidade e impacto antes de escolher o tratamento",
+            "A avaliação permite comparar opções quando a exposição ainda é desconhecida.",
+            "O conselho recebeu uma lista de riscos sem estimativa de consequências ou frequência.",
+            "Duas áreas disputam orçamento e não há critério para comparar a exposição."
+          ],
+          [
+            "25134",
+            "Reduzir a exposição com controles adicionais",
+            "A mitigação diminui probabilidade ou impacto mantendo a atividade.",
+            "A operação precisa continuar e a equipe decidiu implementar novas barreiras para reduzir perdas.",
+            "O risco residual está acima do limite e novos controles viáveis foram aprovados."
+          ],
+          [
+            "31524",
+            "Transferir parte do impacto financeiro por contrato",
+            "Seguro e cláusulas contratuais podem distribuir perdas sem eliminar toda responsabilidade.",
+            "A direção quer compartilhar o custo de eventos raros com uma seguradora.",
+            "A operação continuará e parte do prejuízo será coberta por uma apólice."
+          ],
+          [
+            "41235",
+            "Descontinuar a atividade que origina o risco",
+            "Evitar a atividade remove aquela fonte específica de exposição.",
+            "A empresa decidiu abandonar um serviço opcional cujo risco é inaceitável.",
+            "Um projeto foi cancelado para que a organização não assuma a exposição associada."
+          ],
+          [
+            "51234",
+            "Formalizar a aceitação do risco residual e a data de revisão",
+            "A aceitação documentada registra quem assumiu um risco tolerável.",
+            "O risco está dentro do limite aprovado e não se planejam novas medidas no momento.",
+            "O custo de proteção adicional supera o impacto previsto e o responsável autorizou manter a situação."
+          ]
+        ]
+      },
+      {
+        "name": "Documentos que orientam a equipe",
+        "lead": "Uma organização precisa explicar a direção geral, os requisitos obrigatórios, a execução de tarefas e as recomendações opcionais. Misturar esses níveis deixa dúvidas sobre o que cada pessoa precisa fazer.",
+        "tip": "Escreva para quem vai usar o documento. A pessoa que executa uma tarefa precisa de mais detalhes que o conselho que aprova a política.",
+        "decisions": [
+          [
+            "12435",
+            "Aprovar uma política organizacional",
+            "A política estabelece intenções, responsabilidades e direção em alto nível.",
+            "A diretoria quer definir os princípios gerais para proteção das informações em toda a organização.",
+            "Falta um documento de alto nível que estabeleça quem responde pela segurança da informação."
+          ],
+          [
+            "23145",
+            "Publicar um padrão obrigatório e mensurável",
+            "Um padrão transforma a intenção em um requisito verificável.",
+            "As equipes precisam de critérios técnicos mínimos obrigatórios para todos os notebooks.",
+            "A política existe, mas a auditoria precisa saber quais parâmetros são exigidos de cada servidor."
+          ],
+          [
+            "32415",
+            "Escrever um procedimento com etapas e responsáveis",
+            "O procedimento descreve como executar uma tarefa repetível.",
+            "O plantão precisa de uma sequência para registrar e encaminhar um incidente.",
+            "Cada novo analista restaura uma cópia de forma diferente e a execução deve ser uniforme."
+          ],
+          [
+            "43125",
+            "Preparar uma diretriz de boas práticas",
+            "A diretriz oferece orientação quando há margem para escolha.",
+            "A equipe deseja sugerir boas práticas opcionais de organização dos arquivos de trabalho.",
+            "O manual deve oferecer recomendações flexíveis para reuniões remotas sem criar novas obrigações."
+          ],
+          [
+            "51234",
+            "Registrar uma exceção temporária com justificativa e validade",
+            "A exceção documenta o desvio autorizado e seu limite.",
+            "Uma filial não consegue cumprir o padrão vigente por trinta dias e recebeu aprovação temporária.",
+            "Um equipamento legado precisa de dispensa formal com vencimento até a substituição."
+          ]
+        ]
+      },
+      {
+        "name": "Fornecedores e contratos",
+        "lead": "A Aurora contrata uma empresa para atender chamados. O fornecedor precisa de acesso limitado e poderá receber dados pessoais. Defina o que verificar antes da contratação, o que exigir no contrato e o que comprovar na saída.",
+        "tip": "Escolha a evidência que corresponde à etapa do relacionamento. Uma avaliação inicial favorável não garante o desempenho do próximo ano.",
+        "decisions": [
+          [
+            "14235",
+            "Avaliar controles e histórico antes da contratação",
+            "A diligência prévia identifica riscos antes de assumir o compromisso.",
+            "Há três candidatos e a equipe precisa comparar a maturidade de segurança antes da seleção.",
+            "O comprador quer verificar práticas de proteção e incidentes anteriores antes de assinar."
+          ],
+          [
+            "24135",
+            "Definir níveis de serviço e métricas no acordo",
+            "Metas verificáveis permitem cobrar desempenho e prazos.",
+            "A empresa precisa de uma meta contratual de disponibilidade e um prazo de resposta.",
+            "O fornecedor promete suporte rápido, mas não existem indicadores de atendimento acordados."
+          ],
+          [
+            "31245",
+            "Estabelecer obrigações de confidencialidade e uso dos dados",
+            "A cláusula delimita o tratamento permitido e o dever de proteção.",
+            "O contrato precisa proibir o uso dos cadastros para finalidades estranhas ao serviço.",
+            "A cooperativa quer estabelecer as condições de sigilo antes de compartilhar informações internas."
+          ],
+          [
+            "42135",
+            "Acompanhar evidências periódicas de conformidade",
+            "O monitoramento permite identificar mudanças durante a prestação do serviço.",
+            "O contrato está ativo há um ano e a equipe precisa verificar se os controles continuam funcionando.",
+            "O fornecedor alterou processos desde a avaliação inicial e é necessário revisar relatórios atuais."
+          ],
+          [
+            "53421",
+            "Revogar acessos e obter prova de devolução ou descarte",
+            "O encerramento reduz acessos residuais e confirma o destino da informação.",
+            "A prestação de serviço terminou e ainda existem contas e arquivos sob guarda do fornecedor.",
+            "A migração para outro prestador foi concluída e a equipe precisa fechar o contrato antigo com segurança."
+          ]
+        ]
+      },
+      {
+        "name": "Medir e melhorar",
+        "lead": "O painel do conselho mostra muitas atividades, mas poucas conclusões. Contar participantes não mede mudança de comportamento. Um bom indicador define a pergunta, o período, o denominador e o critério de sucesso.",
+        "tip": "Ao avaliar um programa, diferencie participação, eficácia, exposição, verificação independente e correção de deficiências.",
+        "decisions": [
+          [
+            "12543",
+            "Medir a proporção do público que concluiu o treinamento",
+            "A taxa de conclusão mostra alcance sobre a população prevista.",
+            "O gestor quer saber quantos dos colaboradores convocados terminaram o curso.",
+            "O conselho pede a cobertura da formação obrigatória por departamento."
+          ],
+          [
+            "21453",
+            "Comparar comportamentos em exercícios equivalentes antes e depois",
+            "O desempenho em situações comparáveis ajuda a medir o efeito da aprendizagem.",
+            "O curso teve presença total. A direção quer saber se as pessoas passaram a reportar mensagens suspeitas corretamente.",
+            "A equipe quer demonstrar se os treinamentos reduziram erros em situações simuladas."
+          ],
+          [
+            "35142",
+            "Monitorar um indicador de exposição com limite de alerta",
+            "Um indicador de risco mostra quando a exposição se aproxima de um limite definido.",
+            "A direção quer ser avisada quando ativos críticos sem correção superarem o limite aceito.",
+            "O conselho precisa acompanhar a tendência de exceções vencidas e receber alertas de tolerância."
+          ],
+          [
+            "42531",
+            "Solicitar auditoria independente com evidências verificáveis",
+            "Uma avaliação independente reduz o conflito de interesses na verificação dos controles.",
+            "O comitê precisa de uma opinião sobre controles emitida por alguém fora da equipe responsável.",
+            "A autodeclaração foi considerada insuficiente e o contrato exige uma verificação imparcial."
+          ],
+          [
+            "54321",
+            "Acompanhar o plano de correção até validar o encerramento",
+            "Responsáveis, prazos e uma nova verificação permitem confirmar a solução dos achados.",
+            "A auditoria terminou com pendências e cada uma precisa de dono, prazo e confirmação da solução.",
+            "O setor declarou que resolveu as deficiências e falta comprovar o fechamento das ações."
+          ]
+        ]
+      }
+    ]
+  }
+]

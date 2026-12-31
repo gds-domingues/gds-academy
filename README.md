@@ -1,159 +1,130 @@
 <div align="center">
 
+[![GDS Academy · Security+ SY0-701 · 5 capítulos, 20 aulas e 200 questões](docs/assets/aurora.svg)](https://github.com/gds-domingues/gds-academy/releases/tag/v0.4.0)
+
 # GDS Academy
 
-**Estude segurança da informação. Tome decisões. Entenda cada resultado.**
+**Uma cooperativa fictícia, cinco desafios de segurança e uma decisão de cada vez.**
 
-[**Baixar v0.3.0**](https://github.com/gds-domingues/gds-academy/releases/download/v0.3.0/gds-academy-0.3.0-github.zip) · [Instalar com Docker](#começar-com-docker) · [Como funciona](#como-funciona) · [Content Studio](#content-studio) · [Arquitetura](#arquitetura)
+[**Baixar a v0.4.0**](https://github.com/gds-domingues/gds-academy/releases/download/v0.4.0/gds-academy-0.4.0-github.zip) &nbsp; · &nbsp; [**Instalar com Docker**](#instalar-com-docker) &nbsp; · &nbsp; [**Ver a trilha**](#a-trilha-security) &nbsp; · &nbsp; [**Como contribuir**](#como-contribuir)
 
-[![Painel da GDS Academy com a trilha de identidade e acesso, progresso e atalhos de estudo](docs/assets/painel-vice.png)](docs/assets/painel-vice.png)
-
-`Português do Brasil` &nbsp; `Next.js` &nbsp; `Django REST` &nbsp; `Docker Compose`
+`PT-BR` &nbsp; `Docker Compose` &nbsp; `Next.js` &nbsp; `Django REST` &nbsp; `PostgreSQL`
 
 </div>
 
-A GDS Academy roda no seu computador. Leia uma lição, resolva uma prova de 20 decisões e use os comentários de cada alternativa para montar sua próxima revisão. A demonstração traz **2 livros de exemplo, 4 capítulos, 6 lições e 80 questões fictícias**.
+Um contrato terminou, mas a conta do fornecedor continua conectada. Você revoga as sessões, revisa permissões ou exige um segundo fator? **Na GDS Academy, a ordem das decisões importa.** Estude o caso, escolha uma ação e confira a justificativa de cada alternativa depois de entregar a prova.
 
-## Novidades da v0.3.0
+Esta edição pública de testes traz o curso **Security+ SY0-701 · Cooperativa Aurora**. A plataforma roda na sua máquina, salva a leitura e permite refazer avaliações com novas questões. O treinamento é independente, com material fictício criado para a demonstração. Não há vínculo com a CompTIA nem questões oficiais de certificação.
 
-O pôr do sol em pixel art, os tons de Miami Vice e as janelas inspiradas no Windows 95 dão uma nova cara à plataforma. O ciano destaca ações e o rosa marca o XP. No leitor, o fundo liso mantém o foco no conteúdo.
+## Instalar com Docker
 
-| Onde | O que mudou |
-| --- | --- |
-| **Início** | Retome uma leitura ou uma prova antes de explorar os atalhos. A entrada ganhou um controle para exibir a senha e acesso direto à demonstração. |
-| **Trilha e leitor** | A matrícula atualiza a trilha. O leitor recupera a posição se uma seção mudar, permite consultar notas antigas e exibe ilustrações sem seção definida. |
-| **Provas** | Durante a gravação de uma resposta, a interface bloqueia novas escolhas. A entrega continua exigindo confirmação. |
-| **Desempenho** | A revisão passou de cinco consultas de dados para duas e o mapa, de cinco para três. A API busca apenas as dez provas mais recentes para o painel. |
-| **API** | Novos limites por conta e origem, controle de tamanho dos arquivos no Studio e conferência das regras de sessão das 50 operações documentadas. |
-
-[Ver a revisão da API e da interface](docs/revisao-vice.md) · [Consultar o histórico de versões](CHANGELOG.md) · [Abrir a release](https://github.com/gds-domingues/gds-academy/releases/tag/v0.3.0)
-
-<details>
-<summary><strong>Ver a nova tela de entrada</strong></summary>
-
-![Entrada com temas claro e escuro, formulário de acesso e demonstração da cooperativa Ipê](docs/assets/entrada-vice.png)
-
-</details>
-
-## Uma decisão para começar
-
-> [!TIP]
-> **Você atenderia a este pedido?**
->
-> Uma pessoa liga para a cooperativa Ipê. Perdeu o celular e precisa entrar no sistema antes do fechamento da folha. Ela sabe o nome do gestor, informa o número do crachá e pede o código de acesso em outro telefone.
-
-<details>
-<summary><strong>Escolha uma ação antes de abrir o comentário</strong></summary>
-
-**Consulte o diretório da cooperativa e retorne a ligação pelo canal cadastrado.** Quem fez o pedido também forneceu o novo telefone. Enviar o código para esse número permitiria que a mesma pessoa solicitasse e confirmasse a mudança.
-
-Se ninguém atender no contato cadastrado, mantenha o pedido pendente e siga o procedimento alternativo aprovado. Registre o canal usado, quem confirmou a identidade e o horário.
-
-É assim que uma lição se conecta à prática. A prova avalia a decisão, o resultado explica o crédito recebido e o caderno de erros ajuda a escolher o que revisar.
-
-</details>
-
-## Começar com Docker
-
-[Baixe o ZIP da v0.3.0](https://github.com/gds-domingues/gds-academy/releases/download/v0.3.0/gds-academy-0.3.0-github.zip) e extraia o conteúdo. A distribuição inclui o código-fonte, a documentação e os exemplos fictícios. O acervo privado e os dados de alunos ficam fora do pacote.
-
-Use Linux ou Ubuntu no WSL, Python 3.10+, Docker Engine com Buildx e Compose v2 com suporte a `--wait`. A primeira construção baixa imagens e dependências. No Windows, prefira clonar ou extrair o projeto no diretório pessoal do Ubuntu.
-
-Para instalar a demonstração, abra o terminal Linux na pasta que contém `compose.yaml` e execute os comandos abaixo.
+Use Linux ou Ubuntu no WSL com Python 3.10+, Docker Engine, Buildx e Compose v2 com suporte a `--wait`. No WSL, use o diretório pessoal do Ubuntu, como `~/gds-academy`. A primeira execução precisa de internet para obter dependências.
 
 ```sh
-python3 scripts/bootstrap.py --demo --project-name gds-academy
-docker compose config --quiet
-docker compose up -d --build --wait --wait-timeout 240
-docker compose exec -T api python manage.py seed_demo
-python3 scripts/smoke.py
+git clone https://github.com/gds-domingues/gds-academy.git --branch v0.4.0 --depth 1
+cd gds-academy
+python3 scripts/demo.py
 ```
 
-Abra **[GDS Academy em localhost](http://127.0.0.1:8080/)** e clique em **Explorar demonstração**. O sistema cria uma conta temporária sem pedir senha. Para excluir essa conta e as respostas associadas, escolha **Apagar demonstração e sair**.
+Se preferir o [ZIP da release](https://github.com/gds-domingues/gds-academy/releases/download/v0.4.0/gds-academy-0.4.0-github.zip), extraia os arquivos, abra o diretório de `compose.yaml` e execute só o último comando. O instalador prepara a base local, aplica as migrações, carrega as aulas e verifica os serviços.
 
-| Para fazer isto | Execute na raiz do projeto |
-| --- | --- |
-| Conferir o estado dos serviços | `docker compose ps -a` |
-| Parar sem apagar o progresso | `docker compose stop` |
-| Retomar a instalação | `docker compose up -d --no-build --wait` |
-| Ver os últimos eventos | `docker compose logs --tail 50 api web proxy` |
-| Manter o Ubuntu ativo no WSL | `docker compose wait proxy` |
+### Acesso de teste
 
-> [!IMPORTANT]
-> A primeira execução usa a porta local 8080. Se ela estiver ocupada, acrescente `--port 8090` ao comando de bootstrap e use `python3 scripts/smoke.py --url http://127.0.0.1:8090`. Mantenha o mesmo nome de projeto, os segredos e os volumes ao reabrir a instalação.
+| Abrir após a instalação | Usuário | Senha | Perfil |
+| --- | :---: | :---: | --- |
+| [**Abrir a trilha no navegador**](http://127.0.0.1:8080/trilha) | `aluno` | `aluno` | Estudante já matriculado |
 
-## Como funciona
+Escolha **Entrar** para salvar seu progresso em Aurora. O botão **Explorar demonstração** abre uma sessão temporária separada na cooperativa Ipê.
 
-### 01 · Leia no seu ritmo
+> [!WARNING]
+> A senha é pública. Mantenha a demonstração em `127.0.0.1` e use apenas dados fictícios. Quem usar a mesma conta na mesma instalação verá as notas e tentativas dessa conta. Nunca exponha essa instalação à internet.
 
-Abra a trilha, escolha uma lição e faça uma anotação privada. Ao trocar de seção, a plataforma salva sua posição. O leitor formata títulos, listas, tabelas, trechos de código, citações e destaques. Na primeira aula da cooperativa Ipê, compare os sinais de alerta com as ações recomendadas.
+[![Painel da Aurora com a primeira aula, o progresso e os atalhos de estudo](docs/assets/aurora-inicio.png)](docs/assets/aurora-inicio.png)
 
 <details>
-<summary><strong>Ver a lição no computador e no celular</strong></summary>
+<summary><strong>Porta ocupada, reinício e atualização de uma versão anterior</strong></summary>
 
-<p align="center">
-  <img src="docs/assets/leitor.png" width="69%" alt="Leitor em tema escuro com o exemplo, três passos de verificação e notas privadas">
-  <img src="docs/assets/leitor-celular.png" width="24%" alt="Tema claro no celular com a tabela de sinais e ações">
-</p>
+| Tarefa | Comando |
+| --- | --- |
+| Escolher outra porta na primeira instalação | `python3 scripts/demo.py --port 8090` |
+| Consultar os serviços | `docker compose ps -a` |
+| Conferir a saúde na porta padrão | `python3 scripts/smoke.py` |
+| Manter o Ubuntu ativo no WSL | `docker compose wait proxy` |
+| Parar preservando o progresso | `docker compose stop` |
+| Retomar sem reconstruir | `docker compose up -d --no-build --wait` |
+| Ver os últimos eventos | `docker compose logs --tail 50 api web proxy` |
+
+Para atualizar uma demonstração anterior, faça [backup](docs/runbook/README.md), mantenha o nome do projeto, `.env`, `secrets/` e os volumes. Atualize o código e rode `python3 scripts/demo.py` na mesma pasta. A conta preexistente de mesmo nome não será sobrescrita. Em caso de conflito, crie outra instalação em pasta nova com `python3 scripts/demo.py --project-name aurora2 --port 8090`. Veja o [histórico de versões](CHANGELOG.md).
 
 </details>
 
-### 02 · Tome 20 decisões
+## A trilha Security+
 
-Cada questão apresenta cinco alternativas. Uma decisão pode resolver parte do problema e deixar uma condição importante em aberto. Por isso, a prova de capítulo admite **0, 20, 50, 75 ou 100 pontos** por resposta. Você pode marcar uma questão, voltar a ela e conferir se há respostas em branco antes de entregar.
+Cada capítulo reúne **4 aulas e 40 questões**. Comece por **Estudar agora**, use as notas para registrar dúvidas e faça a prova quando estiver pronto.
 
-| Resultado | O que acontece |
+| Etapa | O que você decide na Aurora |
 | --- | --- |
-| 1.600 de 2.000 pontos · 80% | O próximo capítulo continua bloqueado. O aluno pode revisar e tentar novamente. |
-| 1.605 de 2.000 pontos · 80,25% | O próximo capítulo é liberado. |
+| **01 · Conceitos gerais** | Qual propriedade foi afetada quando um associado leu o extrato de outra pessoa? |
+| **02 · Ameaças e mitigação** | Como agir quando um fornecedor solicita uma troca urgente de conta bancária? |
+| **03 · Arquitetura** | Como oferecer Wi-Fi a visitantes sem dar acesso aos equipamentos internos? |
+| **04 · Operações** | Como reconstruir a cronologia de alertas de filiais em fusos diferentes? |
+| **05 · Gestão e supervisão** | Como demonstrar que um treinamento mudou o comportamento da equipe? |
 
-A aprovação exige **mais de 80%**. A API calcula a nota e só apresenta as justificativas depois da entrega. O XP acompanha a atividade separadamente. Essa regra pedagógica é própria da plataforma e não representa a nota de uma certificação oficial.
+| Leitura e anotações | Prova por capítulo |
+| :---: | :---: |
+| [![Aula sobre confidencialidade e integridade com painel de notas](docs/assets/aurora-aula.png)](docs/assets/aurora-aula.png) | [![Prova da Aurora com alternativas, índice e marcação para revisão](docs/assets/aurora-prova.png)](docs/assets/aurora-prova.png) |
 
-### 03 · Descubra o que revisar
+### Como funciona a avaliação
 
-| Área | O que experimentar |
+1. **Sorteio.** Cada prova reúne 20 questões do capítulo atual. São 3 fáceis, 7 intermediárias, 6 difíceis, 3 avançadas e 1 desafio. Uma nova tentativa prioriza itens inéditos.
+2. **Decisão.** Marque uma das cinco alternativas, indique sua confiança se quiser e sinalize as questões que pretende rever.
+3. **Correção.** O servidor atribui 0, 20, 50, 75 ou 100 pontos a cada decisão. Depois da entrega, você pode comparar alternativas e voltar à aula de referência.
+4. **Avanço.** A aprovação exige **mais de 80%**. Com 1.600 de 2.000 pontos, você revisa o capítulo. Com 1.605, avança. O XP registra atividade separadamente.
+
+Essa é a regra pedagógica da plataforma. A pontuação não prevê o resultado de um exame oficial.
+
+## Explore a plataforma
+
+| Área | Experimente |
 | --- | --- |
-| [Missões e revisão](docs/runbook/jornada.md) | Transforme um erro em cartão, agende a próxima revisão e ajuste o tempo de estudo. |
-| [Evolução e Galaxy](docs/runbook/intelligence.md) | Acompanhe competências por objetivo, compare períodos e volte às provas de origem. |
-| [Laboratórios e ARGUS](docs/runbook/aplicacao.md) | Investigue situações fictícias, confira consequências e consulte fontes das aulas. |
-| [Simulados](docs/runbook/simulados.md) | Resolva decisões e tarefas práticas com tempo limitado e rubrica própria. |
-| [Instituição e comunidade](docs/runbook/instituicao.md) | Organize turmas, convide participantes e acompanhe atividades coletivas. |
+| [Missões e revisão](docs/runbook/jornada.md) | Transforme um erro em cartão e programe a próxima revisão. |
+| [Evolução e Galaxy](docs/runbook/intelligence.md) | Compare o desempenho por objetivo e consulte o histórico das provas. |
+| [Laboratórios e ARGUS](docs/runbook/aplicacao.md) | Investigue cenários fictícios e consulte referências das aulas. |
+| [Simulados](docs/runbook/simulados.md) | Pratique com limite de tempo e critérios de correção próprios. |
+| [Instituição e comunidade](docs/runbook/instituicao.md) | Conheça turmas, convites e atividades coletivas. |
 
-## Content Studio
+<details>
+<summary><strong>Para professores · Content Studio</strong></summary>
 
-Quem ensina pode preparar uma edição, conferir a origem de cada trecho e acompanhar as versões de uma questão. O autor cria o material. Um revisor independente resolve o item antes de conhecer a classificação proposta. O editor confere o parecer e as permissões para publicar no catálogo local.
-
-Para experimentar esses papéis, execute o comando abaixo **uma única vez** na instalação de demonstração.
+O [Studio](docs/runbook/studio.md) separa autoria, revisão independente e publicação. O aluno de teste não tem acesso editorial. Para criar os três perfis da oficina, execute uma vez na demonstração local.
 
 ```sh
 docker compose exec api python manage.py seed_studio
 ```
 
-Guarde as credenciais geradas em local privado. Use perfis separados do navegador para cada papel e acesse o [Studio](http://127.0.0.1:8080/studio). O [guia editorial](docs/runbook/studio.md) explica a importação, a revisão e a publicação.
+Guarde as credenciais geradas em local privado e use perfis distintos do navegador. Acesse o [Studio local](http://127.0.0.1:8080/studio).
 
-> [!NOTE]
-> **Prévia do aluno** e leitor usam a mesma formatação. O texto importado é tratado como conteúdo. Links aparecem como texto e imagens externas não são carregadas. Ilustrações autorizadas seguem o fluxo de mídia da aplicação.
+</details>
 
 ## Arquitetura
 
-[![Do estudo à revisão e do navegador ao banco de dados](docs/assets/funcionamento.png)](docs/assets/funcionamento.png)
+O Caddy encaminha as solicitações da interface Next.js para a API Django. O PostgreSQL armazena aulas, tentativas e progresso. Redis e Celery cuidam das tarefas em segundo plano.
 
-O Caddy expõe uma porta em `127.0.0.1`. As páginas são servidas pelo Next.js. A API Django gerencia acesso, correção, progresso e histórico. O PostgreSQL mantém os registros, enquanto Redis e Celery cuidam da fila e do processamento de tarefas. A mídia fica em um volume separado.
+[![Fluxo da leitura à revisão e arquitetura dos serviços Docker](docs/assets/funcionamento.png)](docs/assets/funcionamento.png)
 
-Na inicialização, `migrate` termina com código zero e os sete serviços permanentes ficam ativos. Para investigar uma falha, comece por `docker compose ps -a` e pelas [verificações de operação](docs/runbook/README.md).
+## Como contribuir
 
-## Desenvolvimento
+Encontrou um problema? [Abra uma issue](https://github.com/gds-domingues/gds-academy/issues/new/choose) com a versão, o navegador e os passos para reproduzir usando dados fictícios. Não inclua credenciais, dados de alunos ou arquivos privados.
 
 | Diretório | Conteúdo |
 | --- | --- |
-| [apps/web](apps/web) | Interface em Next.js, React e TypeScript, com testes Vitest |
-| [apps/api](apps/api) | API Django, regras pedagógicas, tarefas Celery e testes pytest |
-| [contracts](contracts) | [OpenAPI](contracts/openapi/openapi.yaml), exemplos e critérios de avaliação |
-| [fixtures/demo](fixtures/demo) | Conteúdo sintético reproduzível |
-| [infra](infra) | Imagens Docker, proxy e empacotamento |
-| [scripts](scripts) | Inicialização, testes, backup e recuperação |
+| [apps/web](apps/web) | Next.js, React, TypeScript e testes Vitest |
+| [apps/api](apps/api) | Django, regras pedagógicas e testes pytest |
+| [Curso Aurora](apps/api/modules/catalog/security_plus.json) | Cenários, objetivos e critérios das questões públicas |
+| [OpenAPI](contracts/openapi/openapi.yaml) | Contrato da API |
+| [infra](infra) e [scripts](scripts) | Docker, instalação, verificações e recuperação |
 
-Com Python 3.13, uv, Node.js 24+ e pnpm 12.31.0, execute as verificações locais separadamente.
+Com Python 3.13, uv, Node.js 24+ e pnpm 12.31.0, execute as verificações a partir da raiz.
 
 ```sh
 python3 scripts/check.py web
@@ -161,12 +132,6 @@ python3 scripts/check.py api
 python3 tests/contracts/audit_demo.py
 ```
 
-Para testar com PostgreSQL ou executar um ensaio de recuperação, siga o [manual de operação](docs/runbook/README.md#reproduzir-verificações). Para gerar uma distribuição com as imagens incluídas, use `python3 scripts/release.py` em Linux amd64. O [guia da distribuição Docker](infra/release/README.md) descreve a instalação desse pacote.
+[Manual de operação](docs/runbook/README.md) · [Atualização e retorno](docs/runbook/atualizacao.md) · [Distribuição Docker](infra/release/README.md) · [Notas da versão](CHANGELOG.md)
 
-## Operação e privacidade
-
-- [Instalação e cópia criptografada](docs/runbook/README.md#cópia-privada) · Preserve as chaves separadamente e teste a recuperação em volumes novos.
-- [Atualização e retorno](docs/runbook/atualizacao.md) · Confira a compatibilidade das migrações antes da troca de imagens.
-- [Notas da versão](CHANGELOG.md) · Consulte as mudanças e as instruções de atualização da v0.3.0.
-
-Use somente dados fictícios na demonstração. A configuração padrão atende em HTTP local. Mantenha livros, bancos reais, credenciais, arquivos de ambiente e backups fora do Git.
+O repositório inclui somente os exemplos de demonstração e o código da plataforma. O livro completo, o banco privado de 10.024 questões, as contas reais e os backups permanecem fora da distribuição.

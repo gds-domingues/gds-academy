@@ -425,11 +425,11 @@ function Debrief({ result: r }: { result: Result }) {
                   encodeURIComponent(item.source.anchor ?? "")
                 }
               >
-                Rever {item.source.section} · pág. {item.source.page}
+                Rever {item.source.section}{item.source.page && " · pág. " + item.source.page}
               </Go>
             ) : (
               <p>
-                {item.source.section} · pág. {item.source.page}
+                {item.source.section}{item.source.page && " · pág. " + item.source.page}
               </p>
             )}
           </details>

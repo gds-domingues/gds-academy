@@ -81,6 +81,7 @@ def main():
     )
     if demo:
         run(*cmd, "exec", "-T", "api", "python", "manage.py", "seed_demo")
+        run(*cmd, "exec", "-T", "api", "python", "manage.py", "seed_security_plus")
     url = f"http://127.0.0.1:{port}"
     errors = run_smoke(url)
     if errors:

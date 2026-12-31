@@ -24,7 +24,7 @@ COPY . .
 RUN pnpm build
 
 FROM ${NODE_IMAGE} AS runner
-LABEL org.opencontainers.image.version="0.3.0"
+LABEL org.opencontainers.image.version="0.4.0"
 
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \

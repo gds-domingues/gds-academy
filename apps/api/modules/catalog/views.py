@@ -146,8 +146,7 @@ class EditionChaptersView(APIView):
         paginator = DefaultPagination()
         page = paginator.paginate_queryset(chapter_views, request, view=self) or []
         items = [
-            services.chapter_summary_payload(item.chapter, unlocked=item.unlocked)
-            for item in page
+            services.chapter_summary_payload(item.chapter, unlocked=item.unlocked) for item in page
         ]
         serialized = ChapterSummarySerializer(items, many=True).data
         return paginator.get_paginated_response(list(serialized))

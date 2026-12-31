@@ -99,7 +99,7 @@ function SignIn({ demo }: { demo: boolean }) {
           <div className="grid gap-3 border-t border-line pt-5">
             <span className="eyebrow">Demonstração · Cooperativa Ipê</span>
             <p className="text-sm text-muted">
-              Experimente duas missões sem cadastro. Ao sair, você pode apagar o progresso.
+              Para uma sessão temporária, explore duas missões da cooperativa Ipê. O curso Security+ usa o login da edição de testes.
             </p>
             <Button
               disabled={busy}
@@ -174,6 +174,7 @@ async function catalog(edition: string, home: boolean) {
   const editions = courses.results.flatMap((c) => c.editions);
   const current =
     editions.find((e) => e.id === edition) ??
+    editions.find((e) => e.enrolled && e.book.slug === "security-plus-lab") ??
     editions.find(
       (e) => e.enrolled && e.book.slug === "seguranca-mais-guia-demo",
     ) ??
@@ -472,6 +473,21 @@ function Library({
   return (
     <>
       <Heading label="Trilha de estudo">{current.book.title}</Heading>
+      {current.book.slug === "security-plus-lab" && (
+        <Panel className="grid gap-3">
+          <span className="eyebrow">Security+ · SY0-701 · Curso de demonstração</span>
+          <h2>Da primeira decisão à gestão de riscos</h2>
+          <p>5 capítulos · 20 aulas · 200 questões autorais. Estude os casos e supere 80% dos pontos em cada prova para avançar.</p>
+          {current.enrolled && (
+            <label className="grid gap-1">
+              {chapters.filter((c) => studies[c.id]?.passed).length} de {chapters.length} capítulos concluídos
+              <progress className="w-full accent-xp" max={chapters.length || 1}
+                value={chapters.filter((c) => studies[c.id]?.passed).length} />
+            </label>
+          )}
+          <p className="text-sm text-muted">Treinamento independente com situações fictícias. Use apenas dados de teste nesta instalação.</p>
+        </Panel>
+      )}
       <label>
         Escolha o livro
         <select

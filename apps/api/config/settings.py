@@ -132,6 +132,7 @@ INSTALLED_APPS = [
 ]
 
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = ["modules.accounts.backends.AcademyBackend"]
 DEMO_MODE = env_bool("DEMO_MODE", False)
 
 MIDDLEWARE = [

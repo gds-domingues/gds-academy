@@ -194,11 +194,7 @@ class IllustrationView(APIView):
         responses={(200, "image/svg+xml"): OpenApiTypes.BINARY, **ERRORS},
     )
     def get(self, request, id):
-        image = (
-            LessonImage.objects.select_related("asset", "page", "section")
-            .filter(pk=id)
-            .first()
-        )
+        image = LessonImage.objects.select_related("asset", "page", "section").filter(pk=id).first()
         if not image:
             raise not_found_error()
         lesson, _ = access(request.user, image.lesson_id)

@@ -102,6 +102,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     display_name = models.CharField("nome exibido", max_length=150, blank=True)
     email = models.EmailField("e-mail", blank=True)
     is_active = models.BooleanField("ativo", default=True)
+    demo_student = models.BooleanField(default=False, editable=False)
     is_staff = models.BooleanField("equipe", default=False)
     date_joined = models.DateTimeField("data de entrada", default=timezone.now)
     objects: ClassVar[UserManager] = UserManager()
