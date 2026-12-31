@@ -1,0 +1,47 @@
+{
+  "stage": "T10",
+  "purpose": "Verificar a futura saída de docker compose config --format json sem gravar seus valores sensíveis.",
+  "services_required": [
+    "proxy",
+    "web",
+    "api",
+    "migrate",
+    "db",
+    "redis",
+    "worker",
+    "scheduler"
+  ],
+  "only_published_service": "proxy",
+  "local_default": "127.0.0.1:8080:80",
+  "persistent_volumes": [
+    "db_data",
+    "redis_data",
+    "media_data"
+  ],
+  "default_url": "http://127.0.0.1:8080",
+  "dependencies": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "migrate": "service_completed_successfully"
+    },
+    "worker": {
+      "migrate": "service_completed_successfully",
+      "redis": "service_healthy"
+    },
+    "scheduler": {
+      "migrate": "service_completed_successfully",
+      "redis": "service_healthy"
+    },
+    "proxy": {
+      "api": "service_healthy",
+      "web": "service_healthy"
+    }
+  },
+  "optional_profiles": [
+    "ai",
+    "ocr",
+    "observability"
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primeira missão · GDS Academy</title><link href="tokens.css" rel="stylesheet">
+<header><b><strong>◇ GDS</strong> Academy</b><button onclick="show('home')">Início</button><button onclick="show('quest')">Trilha</button><button onclick="show('map')">Mapa</button></header>
+<main></main>
+<script>
+const main=document.querySelector('main')
+const cards=['Leitor','Editor','Administrador','Proprietário','Publicador']
+const go=(to,title)=>'<button class="primary" data-go="'+to+'">'+title+' →</button>'
+let answer=-1,pass=false,offline=false
+function show(page){
+ const pages={
+ home:['Central de estudo','<section class="hero"><small>MISSÃO 01</small><h2>Identidade e acesso</h2><p>Decida quem pode ler os relatórios da Aurora. Reserve 5 minutos para começar.</p>'+go('quest','Abrir missão')+'</section><section><h2>Revisão de hoje</h2><p>Conclua sua primeira prova para receber uma recomendação.</p></section>'],
+ quest:['Trilha Security+','<section><strong>◉ 01 · Identidade e acesso</strong><p>Conceda somente as permissões necessárias. Um acesso de consulta permite ler sem editar.</p>'+go('arena','Iniciar prova')+'</section><section>02 · Resposta a incidentes<p>'+(pass?'Disponível':'Bloqueado até superar 80% na primeira prova')+'</p></section>'],
+ map:['Mapa de habilidades','<section><h2>Identidade e acesso</h2><ul><li>Privilégio mínimo</li><li>Revisão de permissões</li></ul>'+go('quest','Estudar')+'</section><section><h2>Desempenho</h2>Ainda sem dados</section>'],
+ arena:['Questão 20 de 20','<section><fieldset><legend>Uma analista da Aurora só precisa consultar relatórios. Qual perfil atende à tarefa?</legend>'+cards.map((s,i)=>'<label><input name="opt" type="radio" value="'+i+'" '+(answer===i?'checked':'')+'>'+s+'</label>').join('')+'</fieldset><p id="status" role="status">19 respostas salvas</p><div class="row"><button id="network">Simular falha</button>'+go('check','Conferir')+'</div></section>'],
+ check:['Conferir respostas','<section><h2>'+(answer<0?'19 de 20 respondidas':'20 de 20 respondidas')+'</h2><p>Questão 20 · '+(cards[answer]||'Em branco, vale zero')+'</p><div class="row"><button data-go="arena">Voltar</button>'+go('result','Enviar exame')+'</div></section>'],
+ result:[pass?'Aprovado':'Em revisão','<section><small>RESULTADO SIMULADO</small><h2>'+(pass?'1.620 de 2.000 pontos · 81%':'1.600 de 2.000 pontos · 80%')+'</h2><p>16 respostas ideais. '+(pass?'O próximo capítulo está disponível.':'Para avançar, supere 80%.')+'</p>'+go('review','Rever controle de acesso')+'</section>'],
+ review:['Revisão comentada','<section><h2>Privilégio mínimo</h2><p>O perfil de leitor permite consultar relatórios sem modificar os dados. Os demais perfis concedem permissões além do necessário.</p><p>Fonte · Missão 01, seção 1</p>'+go('quest','Voltar à trilha')+'</section>']}
+ main.innerHTML='<small>SECURITY+ &nbsp; / &nbsp; PROTÓTIPO</small><h1 tabindex="-1">'+pages[page][0]+'</h1>'+pages[page][1]
+ if(page!=='home')main.querySelector('h1').focus()
+ const status=main.querySelector('#status'),network=main.querySelector('#network')
+ function save(){
+ status.textContent=offline?'Falha ao salvar. Sua seleção foi preservada.':'Salvando…'
+ network.textContent=offline?'Tentar novamente':'Simular falha'
+ main.querySelector('[data-go=check]').disabled=offline
+ if(!offline)setTimeout(()=>{if(!offline)status.textContent='Salvo'},150)}
+ if(network){network.onclick=()=>{offline=!offline;save()};if(offline)save()}
+ main.onchange=e=>{answer=Number(e.target.value);save()}
+ main.onclick=e=>{const p=e.target.dataset.go;if(p){if(p==='result')pass=answer===0;show(p)}}
+}
+show('home')
+</script></html>

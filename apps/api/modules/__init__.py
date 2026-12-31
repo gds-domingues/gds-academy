@@ -1,0 +1,1 @@
+"""Domínios da GDS Academy."""

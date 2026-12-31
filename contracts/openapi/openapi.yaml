@@ -1,0 +1,5419 @@
+openapi: 3.0.3
+info:
+  title: GDS Academy API
+  version: 1.0.0-pilot
+  description: Contrato do piloto GDS Academy. Prefixo /api/v1, sem barra final.
+paths:
+  /api/v1/attempts/{id}:
+    get:
+      operationId: attempts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/attempts/{id}/answers/{slot}:
+    put:
+      operationId: attempts_save_answer
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: slot
+        schema:
+          type: integer
+        required: true
+      tags:
+      - attempts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttemptItem'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/attempts/{id}/result:
+    get:
+      operationId: attempts_result
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/attempts/{id}/retry:
+    post:
+      operationId: attempts_retry
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/attempts/{id}/submit:
+    post:
+      operationId: attempts_submit
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/auth/csrf:
+    get:
+      operationId: auth_csrf
+      description: Inicializa o cookie CSRF na mesma origem.
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsrfResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/auth/login:
+    post:
+      operationId: auth_login
+      description: Autentica por sessão Django, com CSRF explícito e limite de tentativas.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/auth/logout:
+    post:
+      operationId: auth_logout
+      description: Encerra a sessão e invalida a chave no servidor.
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: Sessão encerrada.
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/chapters/{id}:
+    get:
+      operationId: chapters_retrieve
+      description: Acesso direto ao capítulo; bloqueio e matrícula são verificados
+        no servidor.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - catalog
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/chapters/{id}/attempts:
+    post:
+      operationId: attempts_start
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - chapters
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attempt'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/chapters/{id}/study:
+    get:
+      operationId: chapter_study
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - chapters
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Study'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/courses:
+    get:
+      operationId: courses_list
+      description: Lista cursos publicados e visíveis conforme origem e modo de demonstração.
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCourses'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/demo/enter:
+    post:
+      operationId: demo_enter
+      tags:
+      - demo
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/demo/reset:
+    post:
+      operationId: demo_reset
+      tags:
+      - demo
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/editions/{id}/chapters:
+    get:
+      operationId: edition_chapters_list
+      description: Capítulos da edição matriculada, com estado de bloqueio por conta.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - catalog
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedChapters'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/enrollments:
+    post:
+      operationId: enrollments_create
+      description: Matrícula idempotente por conta e edição, sem confiar em escopo
+        do cliente.
+      tags:
+      - catalog
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentCreateRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/health/live:
+    get:
+      operationId: health_live_retrieve
+      description: Processo vivo, sem depender de banco ou Redis.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Live'
+          description: ''
+  /api/v1/health/ready:
+    get:
+      operationId: health_ready_retrieve
+      description: Pronto para tráfego quando o banco responde.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/illustrations/{id}:
+    get:
+      operationId: lesson_illustration
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - illustrations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/lessons/{id}:
+    get:
+      operationId: lessons_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - lessons
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/me:
+    get:
+      operationId: me_retrieve
+      description: Perfil e escopo derivados exclusivamente da sessão.
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/career:
+    get:
+      operationId: career_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Career'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: career_command
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CareerCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Career'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/community:
+    get:
+      operationId: community_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Community'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: community_command
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommunityCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Community'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/dashboard:
+    get:
+      operationId: me_dashboard
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+        description: UUID da edição matriculada.
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/exams:
+    get:
+      operationId: exams_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Simulation'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: exams_execute
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Simulation'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/intelligence:
+    get:
+      operationId: intelligence
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: objective
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: period
+        schema:
+          enum:
+          - day
+          - week
+          - month
+          - year
+          type: string
+          minLength: 1
+        description: |-
+          * `day` - day
+          * `week` - week
+          * `month` - month
+          * `year` - year
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Intelligence'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/labs:
+    get:
+      operationId: labs_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lab'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: labs_command
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lab'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/memory:
+    get:
+      operationId: memory_overview
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Memory'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: memory_update
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemoryCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Memory'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/me/organizations:
+    get:
+      operationId: organizations_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organizations'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: organizations_command
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationsCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organizations'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/practice:
+    get:
+      operationId: practice_summary
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Training'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: practice_play
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PracticeCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Training'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/recommendations:
+    get:
+      operationId: me_recommendations
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+        description: UUID da edição matriculada.
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRecommendation'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/reviews:
+    get:
+      operationId: me_reviews
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+        description: UUID da edição matriculada.
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedHistory'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/skills:
+    get:
+      operationId: me_skills
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+        description: UUID da edição matriculada.
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSkill'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/tutor:
+    get:
+      operationId: tutor_home
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tutor'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+    post:
+      operationId: tutor_command
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TutorCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tutor'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/me/xp:
+    get:
+      operationId: me_xp
+      parameters:
+      - in: query
+        name: edition
+        schema:
+          type: string
+        description: UUID da edição matriculada.
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedXPEntry'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+  /api/v1/notes:
+    get:
+      operationId: notes_list
+      parameters:
+      - in: query
+        name: lesson
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+      tags:
+      - notes
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notes'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+    post:
+      operationId: notes_create
+      tags:
+      - notes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteCreateRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/progress/{id}:
+    put:
+      operationId: reading_save
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - progress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PositionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/session:
+    get:
+      operationId: session_info
+      tags:
+      - session
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionInfo'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/studio:
+    get:
+      operationId: studio_list
+      tags:
+      - studio
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudioResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+    post:
+      operationId: studio_command
+      tags:
+      - studio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudioCommandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudioResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/verify:
+    post:
+      operationId: verify_grant
+      tags:
+      - verify
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Career'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Dados inválidos.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticação necessária ou inválida.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Sem autorização, CSRF inválido ou bloqueio.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso inexistente ou alheio.
+        '405':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Método não permitido.
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Limite de requisições excedido.
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Erro interno.
+components:
+  schemas:
+    Activity:
+      type: object
+      properties:
+        title:
+          type: string
+        minutes:
+          type: integer
+        reason:
+          type: string
+      required:
+      - minutes
+      - reason
+      - title
+    AnswerRequest:
+      type: object
+      properties:
+        active_seconds:
+          type: integer
+          maximum: 120
+          minimum: 0
+          writeOnly: true
+        selected:
+          type: string
+          format: uuid
+          nullable: true
+        revision:
+          type: integer
+          minimum: 0
+        confidence:
+          type: integer
+          maximum: 100
+          minimum: 0
+          nullable: true
+        flagged:
+          type: boolean
+      required:
+      - revision
+      - selected
+    Attempt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttemptItem'
+        repeated:
+          type: integer
+        limited_pool:
+          type: boolean
+      required:
+      - id
+      - items
+      - limited_pool
+      - repeated
+      - status
+    AttemptItem:
+      type: object
+      properties:
+        selected:
+          type: string
+          format: uuid
+          nullable: true
+        revision:
+          type: integer
+          minimum: 0
+        confidence:
+          type: integer
+          maximum: 100
+          minimum: 0
+          nullable: true
+        flagged:
+          type: boolean
+        slot:
+          type: integer
+        stem:
+          type: string
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+      required:
+      - options
+      - revision
+      - selected
+      - slot
+      - stem
+    BookRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/OriginEnum'
+          readOnly: true
+      required:
+      - id
+      - origin
+      - slug
+      - title
+    Calendar:
+      type: object
+      properties:
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudyDay'
+        overflow_minutes:
+          type: integer
+      required:
+      - days
+      - overflow_minutes
+    Career:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    CareerCommandActionEnum:
+      enum:
+      - preview
+      - issue
+      - revoke
+      type: string
+      description: |-
+        * `preview` - preview
+        * `issue` - issue
+        * `revoke` - revoke
+    CareerCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/CareerCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        lab:
+          type: string
+          format: uuid
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 90
+        preview:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        consent:
+          type: boolean
+      required:
+      - action
+    ChapterDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        locked:
+          type: boolean
+          readOnly: true
+        accessible:
+          type: boolean
+          readOnly: true
+        objectives:
+          type: array
+          items:
+            $ref: '#/components/schemas/Objective'
+          readOnly: true
+        edition_id:
+          type: string
+          format: uuid
+          readOnly: true
+        book:
+          allOf:
+          - $ref: '#/components/schemas/BookRef'
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/OriginEnum'
+          readOnly: true
+      required:
+      - accessible
+      - book
+      - edition_id
+      - id
+      - locked
+      - objectives
+      - origin
+      - position
+      - summary
+      - title
+    ChapterSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        locked:
+          type: boolean
+          readOnly: true
+        accessible:
+          type: boolean
+          readOnly: true
+        objectives:
+          type: array
+          items:
+            $ref: '#/components/schemas/Objective'
+          readOnly: true
+      required:
+      - accessible
+      - id
+      - locked
+      - objectives
+      - position
+      - summary
+      - title
+    Community:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    CommunityCommandActionEnum:
+      enum:
+      - view
+      - join
+      - leave
+      - rank
+      - unrank
+      - play
+      - mute
+      - unmute
+      - report
+      - dismiss
+      - suspend
+      - reinstate
+      type: string
+      description: |-
+        * `view` - view
+        * `join` - join
+        * `leave` - leave
+        * `rank` - rank
+        * `unrank` - unrank
+        * `play` - play
+        * `mute` - mute
+        * `unmute` - unmute
+        * `report` - report
+        * `dismiss` - dismiss
+        * `suspend` - suspend
+        * `reinstate` - reinstate
+    CommunityCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/CommunityCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        room:
+          type: string
+          format: uuid
+        season:
+          type: string
+          minLength: 1
+          maxLength: 7
+        consent:
+          type: boolean
+        target:
+          type: string
+          format: uuid
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        stage:
+          type: integer
+          maximum: 2
+          minimum: 0
+        choice:
+          type: integer
+          maximum: 1
+          minimum: 0
+      required:
+      - action
+      - edition
+      - room
+      - season
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/OriginEnum'
+          readOnly: true
+        editions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Edition'
+          readOnly: true
+      required:
+      - description
+      - editions
+      - id
+      - origin
+      - slug
+      - title
+    CsrfResponse:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+          readOnly: true
+      required:
+      - csrf_token
+    Dashboard:
+      type: object
+      properties:
+        origin:
+          type: string
+        xp:
+          type: integer
+        level:
+          type: integer
+        rank:
+          type: string
+        remaining:
+          type: integer
+        attempts:
+          type: integer
+        passed:
+          type: integer
+        recent:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+      required:
+      - attempts
+      - chapters
+      - level
+      - origin
+      - passed
+      - rank
+      - recent
+      - remaining
+      - xp
+    Edition:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        book:
+          allOf:
+          - $ref: '#/components/schemas/BookRef'
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        language:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/OriginEnum'
+          readOnly: true
+        enrolled:
+          type: boolean
+          readOnly: true
+      required:
+      - book
+      - enrolled
+      - id
+      - language
+      - origin
+      - title
+      - version
+    Enrollment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        edition:
+          allOf:
+          - $ref: '#/components/schemas/Edition'
+          readOnly: true
+      required:
+      - active
+      - created_at
+      - edition
+      - id
+    EnrollmentCreateRequest:
+      type: object
+      properties:
+        edition:
+          type: string
+          format: uuid
+          description: UUID da edição publicada.
+      required:
+      - edition
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          readOnly: true
+        request_id:
+          type: string
+          readOnly: true
+      required:
+      - code
+      - fields
+      - message
+      - request_id
+    Evidence:
+      type: object
+      properties:
+        edition:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        title:
+          type: string
+        sample:
+          type: integer
+        mean:
+          type: number
+          format: double
+          nullable: true
+        precision:
+          type: number
+          format: double
+          nullable: true
+        perfect:
+          type: integer
+        state:
+          type: string
+        confidence:
+          type: object
+          additionalProperties:
+            type: integer
+        blind_spots:
+          type: integer
+        trend:
+          type: number
+          format: double
+          nullable: true
+        from_date:
+          type: string
+          format: date-time
+          nullable: true
+        to_date:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - blind_spots
+      - chapter
+      - confidence
+      - edition
+      - from_date
+      - mean
+      - perfect
+      - precision
+      - sample
+      - state
+      - title
+      - to_date
+      - trend
+    GradedItem:
+      type: object
+      properties:
+        slot:
+          type: integer
+        stem:
+          type: string
+        selected:
+          type: string
+          format: uuid
+          nullable: true
+        credit:
+          type: integer
+        explanation:
+          type: string
+        source:
+          $ref: '#/components/schemas/Reference'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradedOption'
+      required:
+      - credit
+      - explanation
+      - options
+      - selected
+      - slot
+      - source
+      - stem
+    GradedOption:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+        credit:
+          type: integer
+        rationale:
+          type: string
+      required:
+      - credit
+      - id
+      - rationale
+      - text
+    History:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        edition:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        title:
+          type: string
+        finished_at:
+          type: string
+          format: date-time
+        earned:
+          type: integer
+        possible:
+          type: integer
+        perfect:
+          type: integer
+        passed:
+          type: boolean
+      required:
+      - chapter
+      - earned
+      - edition
+      - finished_at
+      - id
+      - passed
+      - perfect
+      - possible
+      - title
+    Image:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        position:
+          type: integer
+        section_anchor:
+          type: string
+          nullable: true
+        alt_text:
+          type: string
+        caption:
+          type: string
+        page_index:
+          type: integer
+          nullable: true
+      required:
+      - alt_text
+      - caption
+      - id
+      - page_index
+      - position
+      - section_anchor
+    Intelligence:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    Lab:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    LabCommandActionEnum:
+      enum:
+      - start
+      - choose
+      - finish
+      - open
+      type: string
+      description: |-
+        * `start` - start
+        * `choose` - choose
+        * `finish` - finish
+        * `open` - open
+    LabCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/LabCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        scenario:
+          $ref: '#/components/schemas/ScenarioEnum'
+        variant:
+          $ref: '#/components/schemas/VariantEnum'
+        id:
+          type: string
+          format: uuid
+        step:
+          type: integer
+          maximum: 5
+          minimum: 0
+        choice:
+          type: integer
+          maximum: 1
+          minimum: 0
+        revision:
+          type: integer
+          minimum: 0
+      required:
+      - action
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        summary:
+          type: string
+        estimated_minutes:
+          type: integer
+        position:
+          type: integer
+        reading:
+          $ref: '#/components/schemas/Position'
+        chapter_id:
+          type: string
+          format: uuid
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+      required:
+      - chapter_id
+      - estimated_minutes
+      - id
+      - images
+      - position
+      - reading
+      - sections
+      - summary
+      - title
+    LessonSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        summary:
+          type: string
+        estimated_minutes:
+          type: integer
+        position:
+          type: integer
+        reading:
+          $ref: '#/components/schemas/Position'
+      required:
+      - estimated_minutes
+      - id
+      - position
+      - reading
+      - summary
+      - title
+    Live:
+      type: object
+      properties:
+        status:
+          type: string
+        service:
+          type: string
+      required:
+      - service
+      - status
+    LoginRequestRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+      required:
+      - password
+      - username
+    Me:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+        display_name:
+          type: string
+          readOnly: true
+        email:
+          readOnly: true
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        language:
+          type: string
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        roles:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        organization:
+          allOf:
+          - $ref: '#/components/schemas/OrganizationScope'
+          readOnly: true
+      required:
+      - display_name
+      - email
+      - id
+      - language
+      - organization
+      - roles
+      - timezone
+      - username
+    Memory:
+      type: object
+      properties:
+        today:
+          type: string
+          format: date
+        zone:
+          type: string
+        minutes:
+          type: integer
+        rest:
+          type: array
+          items:
+            type: integer
+        target:
+          type: string
+          format: date
+        focus:
+          type: boolean
+        cards:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemoryCard'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillProfile'
+        suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Suggestion'
+        pauses:
+          type: object
+          additionalProperties:
+            type: string
+            format: date
+            nullable: true
+        due:
+          type: integer
+        done:
+          type: integer
+        retention:
+          type: number
+          format: double
+          nullable: true
+        coverage:
+          type: number
+          format: double
+          nullable: true
+        calendar:
+          $ref: '#/components/schemas/Calendar'
+      required:
+      - calendar
+      - cards
+      - coverage
+      - done
+      - due
+      - focus
+      - minutes
+      - pauses
+      - rest
+      - retention
+      - skills
+      - suggestions
+      - target
+      - today
+      - zone
+    MemoryCard:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        objective:
+          type: string
+          format: uuid
+        objective_title:
+          type: string
+        version:
+          type: integer
+        stem:
+          type: string
+        credit:
+          type: integer
+        confidence:
+          type: integer
+          nullable: true
+        source:
+          type: string
+        page:
+          type: string
+          nullable: true
+        selected:
+          type: string
+          nullable: true
+        rationale:
+          type: string
+        ideal:
+          type: string
+        why:
+          type: string
+        explanation:
+          type: string
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecallOption'
+        blind:
+          type: boolean
+        uncertain:
+          type: boolean
+        misses:
+          type: integer
+        cause:
+          type: string
+        revision:
+          type: integer
+        due:
+          type: string
+          format: date
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecallEntry'
+      required:
+      - blind
+      - cause
+      - chapter
+      - confidence
+      - credit
+      - due
+      - explanation
+      - history
+      - id
+      - ideal
+      - misses
+      - objective
+      - objective_title
+      - options
+      - page
+      - rationale
+      - revision
+      - selected
+      - source
+      - stem
+      - uncertain
+      - version
+      - why
+    MemoryCommandActionEnum:
+      enum:
+      - configure
+      - ignore
+      - postpone
+      - resume
+      - note
+      - review
+      type: string
+      description: |-
+        * `configure` - configure
+        * `ignore` - ignore
+        * `postpone` - postpone
+        * `resume` - resume
+        * `note` - note
+        * `review` - review
+    MemoryCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/MemoryCommandActionEnum'
+        zone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        minutes:
+          type: integer
+          maximum: 60
+          minimum: 5
+        target:
+          type: string
+          format: date
+        rest:
+          type: array
+          items:
+            type: integer
+            maximum: 6
+            minimum: 0
+          maxItems: 6
+        focus:
+          type: boolean
+        source:
+          type: string
+          minLength: 1
+          maxLength: 120
+        resume:
+          type: string
+          format: date
+        card:
+          type: string
+          format: uuid
+        cause:
+          type: string
+          maxLength: 500
+        revision:
+          type: integer
+          minimum: 0
+        rating:
+          $ref: '#/components/schemas/RatingEnum'
+        selected:
+          type: string
+          format: uuid
+      required:
+      - action
+    Note:
+      type: object
+      properties:
+        lesson:
+          type: string
+          format: uuid
+        position:
+          type: integer
+          minimum: 1
+        text:
+          type: string
+          maxLength: 4000
+        id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - id
+      - lesson
+      - position
+      - text
+    NoteCreateRequest:
+      type: object
+      properties:
+        lesson:
+          type: string
+          format: uuid
+        position:
+          type: integer
+          minimum: 1
+        text:
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+      - lesson
+      - position
+      - text
+    Notes:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Note'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    Objective:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+      required:
+      - code
+      - description
+      - id
+      - title
+    Option:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+      required:
+      - id
+      - text
+    OrganizationScope:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+        is_demo:
+          type: boolean
+          readOnly: true
+      required:
+      - id
+      - is_demo
+      - name
+      - slug
+    Organizations:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    OrganizationsCommandActionEnum:
+      enum:
+      - switch
+      - accept
+      - create
+      - group
+      - invite
+      - cancel
+      - remove
+      - assign
+      - withdraw
+      - enroll
+      type: string
+      description: |-
+        * `switch` - switch
+        * `accept` - accept
+        * `create` - create
+        * `group` - group
+        * `invite` - invite
+        * `cancel` - cancel
+        * `remove` - remove
+        * `assign` - assign
+        * `withdraw` - withdraw
+        * `enroll` - enroll
+    OrganizationsCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/OrganizationsCommandActionEnum'
+        current:
+          type: string
+          format: uuid
+        target:
+          type: string
+          format: uuid
+        group:
+          type: string
+          format: uuid
+        edition:
+          type: string
+          format: uuid
+        due:
+          type: string
+          format: date
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        token:
+          type: string
+          minLength: 1
+          maxLength: 90
+      required:
+      - action
+      - current
+    OriginEnum:
+      enum:
+      - production
+      - demo
+      type: string
+      description: |-
+        * `production` - Produção
+        * `demo` - Demonstração
+    PaginatedChapters:
+      type: object
+      properties:
+        count:
+          type: integer
+          readOnly: true
+        next:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChapterSummary'
+          readOnly: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedCourses:
+      type: object
+      properties:
+        count:
+          type: integer
+          readOnly: true
+        next:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Course'
+          readOnly: true
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedHistory:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedRecommendation:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recommendation'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedSkill:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Skill'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedXPEntry:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/XPEntry'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    Position:
+      type: object
+      properties:
+        position:
+          type: integer
+          minimum: 1
+        completed:
+          type: boolean
+        revision:
+          type: integer
+          minimum: 0
+      required:
+      - completed
+      - position
+      - revision
+    PositionRequest:
+      type: object
+      properties:
+        position:
+          type: integer
+          minimum: 1
+        completed:
+          type: boolean
+        revision:
+          type: integer
+          minimum: 0
+      required:
+      - completed
+      - position
+      - revision
+    PracticeCommandActionEnum:
+      enum:
+      - start
+      - open
+      - answer
+      - abandon
+      type: string
+      description: |-
+        * `start` - start
+        * `open` - open
+        * `answer` - answer
+        * `abandon` - abandon
+    PracticeCommandModeEnum:
+      enum:
+      - blitz
+      - precision
+      - survival
+      - diagnostic
+      - random
+      - investigation
+      - career
+      - puzzle
+      - daily
+      - redemption
+      type: string
+      description: |-
+        * `blitz` - blitz
+        * `precision` - precision
+        * `survival` - survival
+        * `diagnostic` - diagnostic
+        * `random` - random
+        * `investigation` - investigation
+        * `career` - career
+        * `puzzle` - puzzle
+        * `daily` - daily
+        * `redemption` - redemption
+    PracticeCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/PracticeCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/PracticeCommandModeEnum'
+        size:
+          type: integer
+          maximum: 20
+          minimum: 1
+        session:
+          type: string
+          format: uuid
+        position:
+          type: integer
+          maximum: 19
+          minimum: 0
+        selected:
+          type: string
+          format: uuid
+      required:
+      - action
+    ProfileEnum:
+      enum:
+      - teacher
+      - mentor
+      - examiner
+      - interviewer
+      - socratic
+      - specialist
+      type: string
+      description: |-
+        * `teacher` - teacher
+        * `mentor` - mentor
+        * `examiner` - examiner
+        * `interviewer` - interviewer
+        * `socratic` - socratic
+        * `specialist` - specialist
+    RatingEnum:
+      enum:
+      - again
+      - hard
+      - unsure
+      - sure
+      type: string
+      description: |-
+        * `again` - again
+        * `hard` - hard
+        * `unsure` - unsure
+        * `sure` - sure
+    Ready:
+      type: object
+      properties:
+        status:
+          type: string
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - checks
+      - status
+    ReasonEnum:
+      enum:
+      - abuse
+      - spam
+      - conduct
+      type: string
+      description: |-
+        * `abuse` - abuse
+        * `spam` - spam
+        * `conduct` - conduct
+    RecallEntry:
+      type: object
+      properties:
+        day:
+          type: string
+          format: date
+        credit:
+          type: integer
+        rating:
+          type: string
+        due:
+          type: string
+          format: date
+      required:
+      - credit
+      - day
+      - due
+      - rating
+    RecallOption:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        text:
+          type: string
+      required:
+      - id
+      - text
+    Recommendation:
+      type: object
+      properties:
+        edition:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        title:
+          type: string
+        sample:
+          type: integer
+        mean:
+          type: number
+          format: double
+          nullable: true
+        precision:
+          type: number
+          format: double
+          nullable: true
+        perfect:
+          type: integer
+        state:
+          type: string
+        confidence:
+          type: object
+          additionalProperties:
+            type: integer
+        blind_spots:
+          type: integer
+        trend:
+          type: number
+          format: double
+          nullable: true
+        from_date:
+          type: string
+          format: date-time
+          nullable: true
+        to_date:
+          type: string
+          format: date-time
+          nullable: true
+        objective:
+          type: string
+          format: uuid
+        code:
+          type: string
+        reason:
+          type: string
+        action:
+          type: string
+      required:
+      - action
+      - blind_spots
+      - chapter
+      - code
+      - confidence
+      - edition
+      - from_date
+      - mean
+      - objective
+      - perfect
+      - precision
+      - reason
+      - sample
+      - state
+      - title
+      - to_date
+      - trend
+    Reference:
+      type: object
+      properties:
+        lesson:
+          type: string
+          format: uuid
+          nullable: true
+        anchor:
+          type: string
+          nullable: true
+        section:
+          type: string
+        page:
+          type: string
+        page_index:
+          type: integer
+          nullable: true
+      required:
+      - anchor
+      - lesson
+      - page
+      - page_index
+      - section
+    Result:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        earned:
+          type: integer
+        possible:
+          type: integer
+        percent:
+          type: number
+          format: double
+        perfect_count:
+          type: integer
+        passed:
+          type: boolean
+        completed:
+          type: boolean
+        next_chapter:
+          type: string
+          format: uuid
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradedItem'
+        next_action:
+          type: string
+      required:
+      - completed
+      - earned
+      - id
+      - items
+      - next_action
+      - next_chapter
+      - passed
+      - percent
+      - perfect_count
+      - possible
+    ScenarioEnum:
+      enum:
+      - login
+      - message
+      - access
+      - recovery
+      - vendor
+      type: string
+      description: |-
+        * `login` - login
+        * `message` - message
+        * `access` - access
+        * `recovery` - recovery
+        * `vendor` - vendor
+    Section:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        position:
+          type: integer
+        anchor:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+      required:
+      - anchor
+      - body
+      - id
+      - position
+      - title
+    SessionInfo:
+      type: object
+      properties:
+        demo:
+          type: boolean
+        guest:
+          type: boolean
+        signed_in:
+          type: boolean
+      required:
+      - demo
+      - guest
+      - signed_in
+    Simulation:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    SimulationCommandActionEnum:
+      enum:
+      - start
+      - open
+      - save
+      - finish
+      type: string
+      description: |-
+        * `start` - start
+        * `open` - open
+        * `save` - save
+        * `finish` - finish
+    SimulationCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/SimulationCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        id:
+          type: string
+          format: uuid
+        blueprint:
+          type: string
+          minLength: 1
+          maxLength: 30
+        revision:
+          type: integer
+          minimum: 0
+        position:
+          type: integer
+          minimum: 0
+        choices:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 10
+        flagged:
+          type: boolean
+      required:
+      - action
+    Skill:
+      type: object
+      properties:
+        edition:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        title:
+          type: string
+        sample:
+          type: integer
+        mean:
+          type: number
+          format: double
+          nullable: true
+        precision:
+          type: number
+          format: double
+          nullable: true
+        perfect:
+          type: integer
+        state:
+          type: string
+        confidence:
+          type: object
+          additionalProperties:
+            type: integer
+        blind_spots:
+          type: integer
+        trend:
+          type: number
+          format: double
+          nullable: true
+        from_date:
+          type: string
+          format: date-time
+          nullable: true
+        to_date:
+          type: string
+          format: date-time
+          nullable: true
+        objective:
+          type: string
+          format: uuid
+        code:
+          type: string
+      required:
+      - blind_spots
+      - chapter
+      - code
+      - confidence
+      - edition
+      - from_date
+      - mean
+      - objective
+      - perfect
+      - precision
+      - sample
+      - state
+      - title
+      - to_date
+      - trend
+    SkillProfile:
+      type: object
+      properties:
+        edition:
+          type: string
+          format: uuid
+        chapter:
+          type: string
+          format: uuid
+        title:
+          type: string
+        sample:
+          type: integer
+        mean:
+          type: number
+          format: double
+          nullable: true
+        precision:
+          type: number
+          format: double
+          nullable: true
+        perfect:
+          type: integer
+        state:
+          type: string
+        confidence:
+          type: object
+          additionalProperties:
+            type: integer
+        blind_spots:
+          type: integer
+        trend:
+          type: number
+          format: double
+          nullable: true
+        from_date:
+          type: string
+          format: date-time
+          nullable: true
+        to_date:
+          type: string
+          format: date-time
+          nullable: true
+        objective:
+          type: string
+          format: uuid
+        code:
+          type: string
+        studied:
+          type: boolean
+        overdue:
+          type: integer
+      required:
+      - blind_spots
+      - chapter
+      - code
+      - confidence
+      - edition
+      - from_date
+      - mean
+      - objective
+      - overdue
+      - perfect
+      - precision
+      - sample
+      - state
+      - studied
+      - title
+      - to_date
+      - trend
+    StudioCommandRequest:
+      type: object
+      properties:
+        collection:
+          type: string
+          format: uuid
+        action:
+          type: string
+          minLength: 1
+          maxLength: 30
+        payload:
+          type: object
+          additionalProperties: {}
+      required:
+      - action
+      - collection
+    StudioResponse:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    Study:
+      type: object
+      properties:
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/LessonSummary'
+        active:
+          type: string
+          format: uuid
+          nullable: true
+        latest:
+          type: string
+          format: uuid
+          nullable: true
+        resume:
+          type: string
+          format: uuid
+          nullable: true
+        passed:
+          type: boolean
+      required:
+      - active
+      - latest
+      - lessons
+      - passed
+      - resume
+    StudyDay:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        activities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Activity'
+        reserve_minutes:
+          type: integer
+      required:
+      - activities
+      - date
+      - reserve_minutes
+    SubmitRequest:
+      type: object
+      properties:
+        confirm_blank:
+          type: boolean
+          default: false
+    Suggestion:
+      type: object
+      properties:
+        title:
+          type: string
+        minutes:
+          type: integer
+        reason:
+          type: string
+        source:
+          type: string
+        chapter:
+          type: string
+          format: uuid
+        priority:
+          type: integer
+        date:
+          type: string
+          format: date
+      required:
+      - chapter
+      - date
+      - minutes
+      - priority
+      - reason
+      - source
+      - title
+    Training:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    Tutor:
+      type: object
+      properties:
+        result:
+          type: object
+          additionalProperties: {}
+      required:
+      - result
+    TutorCommandActionEnum:
+      enum:
+      - ask
+      - cancel
+      - contest
+      - forget
+      type: string
+      description: |-
+        * `ask` - ask
+        * `cancel` - cancel
+        * `contest` - contest
+        * `forget` - forget
+    TutorCommandModeEnum:
+      enum:
+      - search
+      - compare
+      - analogy
+      - simple
+      - review
+      - map
+      - faq
+      - week
+      - feynman
+      - teach
+      type: string
+      description: |-
+        * `search` - search
+        * `compare` - compare
+        * `analogy` - analogy
+        * `simple` - simple
+        * `review` - review
+        * `map` - map
+        * `faq` - faq
+        * `week` - week
+        * `feynman` - feynman
+        * `teach` - teach
+    TutorCommandRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/TutorCommandActionEnum'
+        edition:
+          type: string
+          format: uuid
+        id:
+          type: string
+          format: uuid
+        request_id:
+          type: string
+          format: uuid
+        query:
+          type: string
+          minLength: 1
+          maxLength: 500
+        explanation:
+          type: string
+          maxLength: 2000
+        mode:
+          $ref: '#/components/schemas/TutorCommandModeEnum'
+        profile:
+          $ref: '#/components/schemas/ProfileEnum'
+        consent:
+          type: boolean
+      required:
+      - action
+    VariantEnum:
+      enum:
+      - confirm
+      - deny
+      type: string
+      description: |-
+        * `confirm` - confirm
+        * `deny` - deny
+    VerificationRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          format: uuid
+      required:
+      - code
+    XPEntry:
+      type: object
+      properties:
+        rule:
+          type: string
+        delta:
+          type: integer
+        version:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        result_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - created_at
+      - delta
+      - result_id
+      - rule
+      - version
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: gds_session
+      description: Sessão Django (cookie HttpOnly). Mutações exigem o cabeçalho X-CSRFToken
+        igual ao token obtido em GET /api/v1/auth/csrf.

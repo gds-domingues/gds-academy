@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#0b111a;--surface:#121d2b;--raised:#1b2a3b;--ink:#f1f6fc;--muted:#b5c4d3;--border:#637d93;--focus:#98d8ff;--action:#52edbc;--xp:#c1adff;--warning:#f4c665;--error:#ffa6a9;--line:#2a3a4e;--r:16px;--small:10px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:40px 24px 80px}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:16px 6vw}
+header b{font-size:19px;letter-spacing:-.6px;margin-right:auto}
+strong,small{color:var(--action)}
+small{font:600 14px/20px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:32px;line-height:1.25;letter-spacing:-.03em}h2{font-size:22px}
+p{max-width:72ch;color:var(--muted)}
+section{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:16px 0}
+.hero{background:linear-gradient(90deg,#11212d 15%,transparent),url(shield.svg) right center/auto 100% no-repeat,#102532;padding:36px}
+.hero p{max-width:55%}
+button,label{font:inherit;cursor:pointer;border-radius:var(--small);padding:10px 16px;border:1px solid var(--border);background:var(--surface);color:inherit;min-height:44px;transition:background .15s}
+button:hover,label:hover{background:var(--raised)}
+.primary{color:var(--bg);background:var(--action);font-weight:650;border-color:transparent}
+.primary:hover{background:#92ffda}
+label{display:block;margin:10px 0}
+label:has(:checked){border-color:var(--action);background:#103330}
+input{accent-color:var(--action);margin-right:12px}
+:focus-visible,label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:20px;line-height:1.5;margin-bottom:14px}
+#status{color:var(--warning)}
+@media(max-width:767px){main{padding:16px}section,.hero{padding:18px}.hero{background-size:0,145px;background-position:top right}.hero h2{max-width:58%}.hero p{max-width:100%}h1{font-size:26px}header{padding:12px 16px}header b{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}

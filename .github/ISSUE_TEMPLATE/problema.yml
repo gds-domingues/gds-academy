@@ -1,0 +1,25 @@
+name: Relatar um problema
+description: Descreva um comportamento inesperado usando material fictício.
+body:
+  - type: markdown
+    attributes:
+      value: "Não anexe livros, questões privadas, cópias do banco, arquivos de ambiente, senhas ou dados de alunos. Use a demonstração da cooperativa Ipê."
+  - type: input
+    id: ambiente
+    attributes:
+      label: Versão, sistema operacional e navegador
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir na demonstração
+      placeholder: "Indique a tela, a sequência de ações e, se possível, um exemplo fictício."
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que aconteceu e o que você esperava ver?
+    validations:
+      required: true

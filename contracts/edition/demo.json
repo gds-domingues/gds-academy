@@ -1,0 +1,218 @@
+{
+  "origin": "demo",
+  "edition_id": "demo-v1",
+  "eligible_for_real_coverage": false,
+  "domains": {
+    "demo-c01": "Identidade e acesso",
+    "demo-c02": "Resposta a incidentes"
+  },
+  "chapters": {
+    "demo-c01": {
+      "DEMO-A1": {
+        "outcome": "Confirmar identidade pelo canal cadastrado",
+        "lesson": "confirmar-identidade-canal-cadastrado",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 1,
+            "page_label": "1",
+            "section": "Verificação por canal independente",
+            "anchor": "canal-independente"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 2,
+            "page_label": "2",
+            "section": "Sinais de alerta e exceções",
+            "anchor": "sinais-de-alerta"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 4,
+            "page_label": "4",
+            "section": "Verificação por canal independente",
+            "anchor": "canal-independente"
+          }
+        ],
+        "families": 14
+      },
+      "DEMO-A2": {
+        "outcome": "Distinguir aprovação de execução",
+        "lesson": "distinguir-aprovacao-de-execucao",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 5,
+            "page_label": "5",
+            "section": "Papéis e aprovação",
+            "anchor": "papeis-e-aprovacao"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 8,
+            "page_label": "8",
+            "section": "Papéis e aprovação",
+            "anchor": "papeis-e-aprovacao"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 7,
+            "page_label": "7",
+            "section": "Acessos emergenciais",
+            "anchor": "acessos-emergenciais"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 6,
+            "page_label": "6",
+            "section": "Execução e registro",
+            "anchor": "execucao-e-registro"
+          }
+        ],
+        "families": 13
+      },
+      "DEMO-A3": {
+        "outcome": "Registrar evidências completas",
+        "lesson": "registrar-evidencias-completas",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 9,
+            "page_label": "9",
+            "section": "Elementos de uma evidência completa",
+            "anchor": "evidencia-completa"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 11,
+            "page_label": "11",
+            "section": "Revisão e fechamento",
+            "anchor": "revisao-e-fechamento"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 10,
+            "page_label": "10",
+            "section": "Rastreabilidade e privacidade",
+            "anchor": "rastreabilidade"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 12,
+            "page_label": "12",
+            "section": "Elementos de uma evidência completa",
+            "anchor": "evidencia-completa"
+          }
+        ],
+        "families": 13
+      }
+    },
+    "demo-c02": {
+      "DEMO-B1": {
+        "outcome": "Aplicar contenção proporcional",
+        "lesson": "aplicar-contencao-proporcional",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 13,
+            "page_label": "13",
+            "section": "Contenção proporcional",
+            "anchor": "contencao-proporcional"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 15,
+            "page_label": "15",
+            "section": "Ameaças em curso",
+            "anchor": "ameacas-em-curso"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 14,
+            "page_label": "14",
+            "section": "Preservação de evidências",
+            "anchor": "preservacao-de-evidencias"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 16,
+            "page_label": "16",
+            "section": "Contenção proporcional",
+            "anchor": "contencao-proporcional"
+          }
+        ],
+        "families": 14
+      },
+      "DEMO-B2": {
+        "outcome": "Comunicar partes interessadas",
+        "lesson": "comunicar-partes-interessadas",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 17,
+            "page_label": "17",
+            "section": "Plano de comunicação",
+            "anchor": "plano-de-comunicacao"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 19,
+            "page_label": "19",
+            "section": "Mensagens e comunicados",
+            "anchor": "mensagens-e-comunicados"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 18,
+            "page_label": "18",
+            "section": "Escalonamento e horários",
+            "anchor": "escalonamento"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 20,
+            "page_label": "20",
+            "section": "Plano de comunicação",
+            "anchor": "plano-de-comunicacao"
+          }
+        ],
+        "families": 13
+      },
+      "DEMO-B3": {
+        "outcome": "Preservar continuidade",
+        "lesson": "preservar-continuidade",
+        "references": [
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 21,
+            "page_label": "21",
+            "section": "Prioridade e impacto",
+            "anchor": "prioridade-e-impacto"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 22,
+            "page_label": "22",
+            "section": "Restauração segura",
+            "anchor": "restauracao-segura"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 23,
+            "page_label": "23",
+            "section": "Validação e monitoramento",
+            "anchor": "validacao-e-monitoramento"
+          },
+          {
+            "asset_id": "demo-guia-seguranca-mais",
+            "page_index": 24,
+            "page_label": "24",
+            "section": "Prioridade e impacto",
+            "anchor": "prioridade-e-impacto"
+          }
+        ],
+        "families": 13
+      }
+    }
+  }
+}

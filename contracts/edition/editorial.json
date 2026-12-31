@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "origin": "production",
+  "course": "CompTIA Security+",
+  "edition_id": null,
+  "title": null,
+  "isbn": null,
+  "language": null,
+  "exam_version": null,
+  "source_inventory": [],
+  "authorization": {
+    "reference": null,
+    "process": false,
+    "adapt": false,
+    "display": false,
+    "confirmed_by": null
+  },
+  "domains": [],
+  "chapters": [],
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "supersedes": null,
+  "crosswalk": [],
+  "state": "pending"
+}

@@ -1,0 +1,47 @@
+.studio :is(input:not([type="checkbox"]), select, textarea) {
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 44px;
+  display: block;
+}
+.studio input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--action);
+  vertical-align: middle;
+}
+.studio input::file-selector-button {
+  color: var(--action);
+  font-weight: 600;
+  margin-right: 12px;
+  cursor: pointer;
+}
+.studio-cols {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.studio :is(form, fieldset, .studio-cols > *, label) {
+  min-width: 0;
+}
+.studio p {
+  line-height: 1.6;
+  max-width: 72ch;
+}
+.studio :is(button, textarea) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.studio textarea {
+  white-space: pre-wrap;
+}
+@media (min-width: 960px) {
+  .studio-cols {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+}

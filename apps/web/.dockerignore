@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+tests/
+.eslintcache
+*.log
+.env
+.env.*
+secrets/
+private/
+materials/
+uploads/

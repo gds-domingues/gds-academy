@@ -1,0 +1,39 @@
+# Aplicar sobre compose.yaml em um projeto temporário exclusivo.
+services:
+  db:
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+        tmpfs:
+          size: 536870912
+  test:
+    build:
+      context: ./apps/api
+      dockerfile: ../../infra/api/Dockerfile
+      target: test
+    image: gds-academy-tests:local
+    environment:
+      DJANGO_ENV: test
+      DJANGO_DB_ENGINE: postgres
+      DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret_key
+      POSTGRES_HOST: db
+      POSTGRES_DB_FILE: /run/secrets/db_name
+      POSTGRES_USER_FILE: /run/secrets/db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      HYPOTHESIS_STORAGE_DIRECTORY: /tmp/hypothesis
+    secrets: [django_secret_key, db_user, db_name, db_password]
+    networks: [data]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./apps/api/tests:/app/tests:ro
+      - ./fixtures/demo:/fixtures/demo:ro
+      - ./contracts/openapi:/contracts/openapi:ro
+      - ./ops/vectors.json:/ops/vectors.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

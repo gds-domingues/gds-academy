@@ -1,0 +1,126 @@
+.study-markdown {
+  min-width: 0;
+  width: 100%;
+  max-width: 72ch;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.study-markdown > * + *,
+.study-markdown blockquote > * + * {
+  margin-block-start: 1em;
+}
+.study-markdown :is(h3, h4, h5, h6) {
+  margin-block: 1.65em 0.45em;
+  font-size: 1.04em;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.study-markdown h3 {
+  font-size: 1.28em;
+}
+.study-markdown h4 {
+  font-size: 1.13em;
+}
+.study-markdown > :first-child {
+  margin-block-start: 0;
+}
+.study-markdown :is(h3, h4, h5, h6) + * {
+  margin-block-start: 0;
+}
+.study-markdown :is(ul, ol) {
+  padding-inline-start: 1.55em;
+}
+.study-markdown ul {
+  list-style: disc;
+}
+.study-markdown ul ul {
+  list-style: circle;
+}
+.study-markdown ol {
+  list-style: decimal;
+}
+.study-markdown li {
+  padding-inline-start: 0.24em;
+}
+.study-markdown li + li,
+.study-markdown li > :is(ol, ul, p + p) {
+  margin-block-start: 0.4em;
+}
+.study-markdown li::marker {
+  color: var(--action);
+  font-weight: 650;
+}
+.study-markdown li.task-list-item {
+  list-style: none;
+}
+.study-markdown input[type="checkbox"] {
+  margin-inline: -1.6em 0.3em;
+  vertical-align: middle;
+}
+.study-markdown blockquote {
+  border-inline-start: 0.22em solid var(--action);
+  background: var(--selected);
+  color: var(--ink);
+  padding: 0.85em 1.15em;
+  border-radius: 0 0.65em 0.65em 0;
+}
+.study-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 1.8em;
+}
+.study-markdown :is(.md-scroll, pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+.study-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: start;
+}
+.study-markdown :is(th, td) {
+  padding: 0.65em 0.85em;
+  min-width: 8em;
+  vertical-align: top;
+}
+.study-markdown th {
+  background: var(--raised);
+  text-align: start;
+}
+.study-markdown td {
+  border-top: 1px solid var(--line);
+}
+.study-markdown tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+.study-markdown pre {
+  padding: 1em;
+  background: var(--bg);
+  white-space: pre;
+}
+:is(.study-markdown, .md-inline) code:not(pre > code) {
+  background: var(--raised);
+  border-radius: 0.3em;
+  padding: 0.12em 0.28em;
+  font: 0.92em var(--font-mono);
+}
+:is(.study-markdown, .md-inline) mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--warning) 24%, transparent);
+  border-radius: 0.15em;
+}
+.md-alt {
+  color: var(--muted);
+  font-style: italic;
+}
+.md-inline {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

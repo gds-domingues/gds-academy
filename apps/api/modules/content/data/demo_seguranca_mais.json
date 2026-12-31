@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "batch": "demo-lote-01",
+  "assets": [
+    {
+      "external_id": "demo-guia-seguranca-mais",
+      "title": "Guia sintético Segurança+ · cooperativa Ipê",
+      "kind": "synthetic",
+      "format": "text/markdown",
+      "origin": "demo",
+      "rights": "original",
+      "storage_key": "demo/private/seguranca-mais-guia-sintetico.md",
+      "source_text": "# Cooperativa Ipê · Caderno de decisões\n\nMaterial original de demonstração. Cada ficha numerada corresponde a uma página do caderno fictício.\n\n## Ficha 1 · Verificação por canal independente\n\nAntes de redefinir senha, trocar fator ou liberar acesso, a equipe fictícia da Ipê confirma a identidade por um canal já cadastrado, e não pelo contato que chegou agora. O número, o e-mail ou o crachá apresentados na solicitação são pistas, não provas.\n\n## Ficha 2 · Sinais de alerta e exceções\n\nDomínios parecidos, urgência incomum e pedidos para pular o protocolo merecem atenção. Exceções só existem dentro de um fluxo aprovado, com registro do motivo e da verificação alternativa.\n\n## Ficha 3 · Registro da verificação\n\nRegistre qual canal foi usado, quem confirmou a identidade e quando. Sem esse vínculo, não é possível demonstrar que a mudança de acesso seguiu o procedimento.\n\n## Ficha 4 · Verificação por canal independente\n\nExercício — A pessoa que liga pede para receber a confirmação em um novo número. Qual contato usar?\n\nComentário — Abra o diretório da Ipê e faça uma nova chamada para o número que já constava no cadastro. Se ninguém atender, mantenha o pedido pendente e acione o procedimento alternativo aprovado.\n\n## Ficha 5 · Papéis e aprovação\n\nA pessoa que solicita uma mudança não deve aprová-la sozinha. O aprovador confirma a necessidade e o escopo; quem executa aplica a mudança a partir do registro aprovado.\n\n## Ficha 6 · Execução e registro\n\nSeparar aprovação de execução reduz erro e fraude. O registro deve ligar pedido, aprovador, executor, horário e resultado observado no sistema.\n\n## Ficha 7 · Acessos emergenciais\n\nContas de emergência seguem caminho próprio: há segundo aprovador, prazo curto, justificativa e revisão posterior. A urgência não elimina a separação de papéis.\n\n## Ficha 8 · Papéis e aprovação\n\nExercício — Uma supervisora abriu e aprovou o próprio pedido para exportar relatórios. Quem ainda precisa agir?\n\nComentário — Peça a uma segunda pessoa autorizada que confirme a necessidade, os relatórios permitidos e o prazo. Só então o operador poderá configurar o acesso e registrar o resultado.\n\n## Ficha 9 · Elementos de uma evidência completa\n\nUma evidência útil informa data, decisão, escopo analisado, responsável e vínculo com o artefato original. Anotações vagas como resolvido ou conferido não sustentam uma revisão.\n\n## Ficha 10 · Rastreabilidade e privacidade\n\nO vínculo deve apontar para o arquivo ou registro exato no repositório privado. Mascarar dados pessoais na cópia de trabalho evita exposição sem apagar o original controlado.\n\n## Ficha 11 · Revisão e fechamento\n\nSó feche a revisão quando a evidência estiver completa e vinculada. Se faltar um campo, registre a pendência e o próximo responsável em vez de reconstruir datas ou preencher por suposição.\n\n## Ficha 12 · Elementos de uma evidência completa\n\nExercício — O registro diz apenas “acesso conferido”. Como torná-lo verificável?\n\nComentário — Anote a data da verificação, a conta e o perfil analisados, quem decidiu e qual foi a decisão. Acrescente uma referência protegida ao relatório que sustenta a conclusão. Mantenha o caso aberto se algum desses dados estiver ausente.\n\n## Ficha 13 · Contenção proporcional\n\nA contenção começa pelo menor isolamento capaz de interromper o avanço do incidente. Isolar a estação ou o segmento afetado costuma ser melhor do que desligar a cooperativa inteira.\n\n## Ficha 14 · Preservação de evidências\n\nDesligar ou apagar máquinas pode perder memória e registros valiosos. Preserve cópias e logs antes de reconstruir sistemas, seguindo a cadeia de custódia fictícia.\n\n## Ficha 15 · Ameaças em curso\n\nQuando o ataque está ativo, contenha sessões, tokens e credenciais expostas além dos equipamentos. Revogar e rotacionar acessos reduz a movimentação lateral.\n\n## Ficha 16 · Contenção proporcional\n\nExercício — Uma estação emite tráfego incomum e o atendimento segue normal nas demais. Como limitar o impacto?\n\nComentário — Isole a estação da rede e preserve seus registros. Verifique se a mesma atividade aparece em outros equipamentos. Se uma sessão associada continuar ativa em outro local, revogue-a e reavalie o alcance da contenção.\n\n## Ficha 17 · Plano de comunicação\n\nNa Ipê, a equipe de resposta recebe detalhes técnicos. A diretoria precisa conhecer o impacto nos serviços. As áreas jurídica e de privacidade avaliam as obrigações de comunicação. A equipe de atendimento usa o comunicado aprovado para orientar os associados.\n\n## Ficha 18 · Escalonamento e horários\n\nIncidentes graves ultrapassam o horário comercial. O acionamento segue a matriz de severidade e registra horário, destinatário e próxima atualização.\n\n## Ficha 19 · Mensagens e comunicados\n\nComunicados externos passam pela comunicação autorizada. Não especule causas nem exponha dados pessoais; informe o que se sabe, o impacto conhecido e quando haverá nova atualização.\n\n## Ficha 20 · Plano de comunicação\n\nExercício — O aplicativo está indisponível e a causa ainda é incerta. O que a equipe pode comunicar?\n\nComentário — Sugestão de aviso para aprovação da área responsável — Detectamos indisponibilidade no aplicativo às 14h. A equipe investiga a causa. O atendimento presencial segue disponível e daremos nova atualização às 14h30.\n\n## Ficha 21 · Prioridade e impacto\n\nA Ipê prioriza serviços pelo impacto sobre os associados. Antes de restaurar o aplicativo de pagamentos, verifique se as dependências essenciais, como o serviço de identidade e o banco de dados, estão íntegras. Registre a ordem escolhida e o motivo.\n\n## Ficha 22 · Restauração segura\n\nBackups são validados em ambiente isolado antes de voltar à produção. Sistemas comprometidos podem ser reconstruídos do zero em vez de restaurados de cópias suspeitas.\n\n## Ficha 23 · Validação e monitoramento\n\nDeclarar o serviço restaurado exige conferir integridade, reconciliar dados e manter monitoramento reforçado. O encerramento é decidido com o responsável do serviço.\n\n## Ficha 24 · Prioridade e impacto\n\nExercício — A página inicial voltou, mas os saldos ainda divergem. É seguro encerrar o incidente?\n\nComentário — Mantenha o serviço em validação. Compare os lançamentos com uma referência confiável, reconcilie as divergências e peça ao responsável que confirme a operação antes de comunicar a retomada.\n",
+      "pages": [
+        {
+          "physical_index": 1,
+          "printed_label": "1",
+          "section": "Verificação por canal independente",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 2,
+          "printed_label": "2",
+          "section": "Sinais de alerta e exceções",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 3,
+          "printed_label": "3",
+          "section": "Registro da verificação",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 4,
+          "printed_label": "4",
+          "section": "Verificação por canal independente",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 5,
+          "printed_label": "5",
+          "section": "Papéis e aprovação",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 6,
+          "printed_label": "6",
+          "section": "Execução e registro",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 7,
+          "printed_label": "7",
+          "section": "Acessos emergenciais",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 8,
+          "printed_label": "8",
+          "section": "Papéis e aprovação",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 9,
+          "printed_label": "9",
+          "section": "Elementos de uma evidência completa",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 10,
+          "printed_label": "10",
+          "section": "Rastreabilidade e privacidade",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 11,
+          "printed_label": "11",
+          "section": "Revisão e fechamento",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 12,
+          "printed_label": "12",
+          "section": "Elementos de uma evidência completa",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 13,
+          "printed_label": "13",
+          "section": "Contenção proporcional",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 14,
+          "printed_label": "14",
+          "section": "Preservação de evidências",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 15,
+          "printed_label": "15",
+          "section": "Ameaças em curso",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 16,
+          "printed_label": "16",
+          "section": "Contenção proporcional",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 17,
+          "printed_label": "17",
+          "section": "Plano de comunicação",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 18,
+          "printed_label": "18",
+          "section": "Escalonamento e horários",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 19,
+          "printed_label": "19",
+          "section": "Mensagens e comunicados",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 20,
+          "printed_label": "20",
+          "section": "Plano de comunicação",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 21,
+          "printed_label": "21",
+          "section": "Prioridade e impacto",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 22,
+          "printed_label": "22",
+          "section": "Restauração segura",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 23,
+          "printed_label": "23",
+          "section": "Validação e monitoramento",
+          "chapter_position": 2
+        },
+        {
+          "physical_index": 24,
+          "printed_label": "24",
+          "section": "Prioridade e impacto",
+          "chapter_position": 2
+        }
+      ]
+    },
+    {
+      "external_id": "demo-ilustracao-ipe",
+      "title": "Ilustrações sintéticas da cooperativa Ipê",
+      "kind": "image",
+      "format": "image/svg+xml",
+      "origin": "demo",
+      "rights": "original",
+      "storage_key": "demo/private/ilustracoes-ipe.svg",
+      "source_text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 324\" role=\"img\" aria-labelledby=\"title description\">\n<title id=\"title\">Dois fluxos de decisão na cooperativa Ipê</title>\n<desc id=\"description\">Antes de liberar acesso, consulte o cadastro, confirme a identidade por outro canal e registre a decisão. Em um incidente, delimite o alcance, isole o que foi afetado e preserve os registros.</desc>\n<rect width=\"640\" height=\"324\" rx=\"22\" fill=\"#102b34\"/>\n<g font-family=\"system-ui,sans-serif\" fill=\"#f7fcf8\">\n<text x=\"26\" y=\"37\" font-size=\"17\" font-weight=\"700\" fill=\"#8dedcf\">01   PEDIDO DE ACESSO</text>\n<text x=\"26\" y=\"189\" font-size=\"17\" font-weight=\"700\" fill=\"#ffe194\">02   INCIDENTE</text>\n<g transform=\"translate(24 56)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#8dedcf\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Consultar<tspan x=\"90\" dy=\"23\">o cadastro</tspan></text><path d=\"M186 42h14m-6-6 6 6-6 6\" stroke=\"#8dedcf\" fill=\"none\" stroke-width=\"2\"/></g>\n<g transform=\"translate(230 56)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#8dedcf\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Confirmar por<tspan x=\"90\" dy=\"23\">outro canal</tspan></text><path d=\"M186 42h14m-6-6 6 6-6 6\" stroke=\"#8dedcf\" fill=\"none\" stroke-width=\"2\"/></g>\n<g transform=\"translate(436 56)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#8dedcf\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Registrar<tspan x=\"90\" dy=\"23\">a decisão</tspan></text></g>\n<g transform=\"translate(24 208)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#ffe194\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Delimitar<tspan x=\"90\" dy=\"23\">o alcance</tspan></text><path d=\"M186 42h14m-6-6 6 6-6 6\" stroke=\"#ffe194\" fill=\"none\" stroke-width=\"2\"/></g>\n<g transform=\"translate(230 208)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#ffe194\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Isolar a parte<tspan x=\"90\" dy=\"23\">afetada</tspan></text><path d=\"M186 42h14m-6-6 6 6-6 6\" stroke=\"#ffe194\" fill=\"none\" stroke-width=\"2\"/></g>\n<g transform=\"translate(436 208)\">\n<rect width=\"180\" height=\"83\" rx=\"12\" fill=\"#1e414b\" stroke=\"#ffe194\"/>\n<text text-anchor=\"middle\" font-size=\"18\" x=\"90\" y=\"36\">Preservar<tspan x=\"90\" dy=\"23\">os registros</tspan></text></g>\n</g></svg>\n",
+      "pages": [
+        {
+          "physical_index": 3,
+          "printed_label": "A-1",
+          "section": "Verificação por canal independente",
+          "chapter_position": 1
+        },
+        {
+          "physical_index": 14,
+          "printed_label": "B-2",
+          "section": "Contenção proporcional",
+          "chapter_position": 2
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "chapter_position": 1,
+      "position": 1,
+      "slug": "confirmar-identidade-canal-cadastrado",
+      "title": "Confirmar identidade pelo canal cadastrado",
+      "summary": "Por que a verificação independente precede qualquer mudança de acesso na cooperativa Ipê.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "canal-independente",
+          "title": "Verificação por canal independente",
+          "body": "Uma pessoa liga para a cooperativa Ipê. Ela perdeu o celular e quer receber o código de acesso em **outro número**. Como confirmar a identidade de quem está na linha?\n\n## Antes de alterar o acesso\n\n1. Consulte o **diretório da cooperativa**.\n2. Faça uma nova chamada para o número já cadastrado.\n3. Registre quem confirmou a identidade e quando.\n\n> **Ponto de atenção**\n> O nome e o número do crachá ajudam a localizar o cadastro. Qualquer pessoa com esses dados poderia repeti-los ao telefone."
+        },
+        {
+          "position": 2,
+          "anchor": "sinais-de-alerta",
+          "title": "Sinais de alerta e exceções",
+          "body": "Um pedido urgente pode ser legítimo. Use os sinais abaixo para decidir o que verificar.\n\n| Sinal | Próxima ação |\n| --- | --- |\n| Domínio parecido com o da cooperativa | Confira o endereço no diretório. |\n| Pedido de alteração por um novo canal | Retome o contato pelo canal cadastrado. |\n| Solicitação de exceção | Consulte o procedimento aprovado e registre o motivo. |"
+        },
+        {
+          "position": 3,
+          "anchor": "registro-da-verificacao",
+          "title": "Registro da verificação",
+          "body": "Registre **qual canal foi usado**, **quem confirmou a identidade** e **quando**. Assim, a equipe consegue verificar como o pedido foi autorizado.\n\n## Exercício\n\nA pessoa que ligou pede uma confirmação em outro número. Ninguém atende no telefone cadastrado. O que fazer?\n\n> **Comentário**\n> Mantenha o pedido pendente e acione o procedimento alternativo aprovado pela cooperativa."
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "section_anchor": "canal-independente",
+          "asset": "demo-ilustracao-ipe",
+          "page_index": 3,
+          "alt_text": "Antes de liberar acesso, consulte o cadastro, confirme a identidade por outro canal e registre a decisão. Em um incidente, delimite o alcance, isole o que foi afetado e preserve os registros.",
+          "caption": "Siga a primeira sequência antes de alterar um acesso."
+        }
+      ]
+    },
+    {
+      "chapter_position": 1,
+      "position": 2,
+      "slug": "distinguir-aprovacao-de-execucao",
+      "title": "Distinguir aprovação de execução",
+      "summary": "Quem pede, quem aprova e quem executa uma mudança de acesso na Ipê fictícia.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "papeis-e-aprovacao",
+          "title": "Papéis e aprovação",
+          "body": "A pessoa que solicita uma mudança não deve aprová-la sozinha. O aprovador confirma a necessidade e o escopo; quem executa aplica a mudança a partir do registro aprovado."
+        },
+        {
+          "position": 2,
+          "anchor": "execucao-e-registro",
+          "title": "Execução e registro",
+          "body": "Separar aprovação de execução reduz erro e fraude. O registro deve ligar pedido, aprovador, executor, horário e resultado observado no sistema."
+        },
+        {
+          "position": 3,
+          "anchor": "acessos-emergenciais",
+          "title": "Acessos emergenciais",
+          "body": "Contas de emergência seguem caminho próprio: há segundo aprovador, prazo curto, justificativa e revisão posterior. A urgência não elimina a separação de papéis.\n\nExercício — Uma supervisora abriu e aprovou o próprio pedido para exportar relatórios. Quem ainda precisa agir?\n\nComentário — Peça a uma segunda pessoa autorizada que confirme a necessidade, os relatórios permitidos e o prazo. Só então o operador poderá configurar o acesso e registrar o resultado."
+        }
+      ],
+      "images": []
+    },
+    {
+      "chapter_position": 1,
+      "position": 3,
+      "slug": "registrar-evidencias-completas",
+      "title": "Registrar evidências completas",
+      "summary": "O que torna um registro de revisão de acesso auditável e seguro.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "evidencia-completa",
+          "title": "Elementos de uma evidência completa",
+          "body": "Uma evidência útil informa data, decisão, escopo analisado, responsável e vínculo com o artefato original. Anotações vagas como resolvido ou conferido não sustentam uma revisão."
+        },
+        {
+          "position": 2,
+          "anchor": "rastreabilidade",
+          "title": "Rastreabilidade e privacidade",
+          "body": "O vínculo deve apontar para o arquivo ou registro exato no repositório privado. Mascarar dados pessoais na cópia de trabalho evita exposição sem apagar o original controlado."
+        },
+        {
+          "position": 3,
+          "anchor": "revisao-e-fechamento",
+          "title": "Revisão e fechamento",
+          "body": "Só feche a revisão quando a evidência estiver completa e vinculada. Se faltar um campo, registre a pendência e o próximo responsável em vez de reconstruir datas ou preencher por suposição.\n\nExercício — O registro diz apenas “acesso conferido”. Como torná-lo verificável?\n\nComentário — Anote a data da verificação, a conta e o perfil analisados, quem decidiu e qual foi a decisão. Acrescente uma referência protegida ao relatório que sustenta a conclusão. Mantenha o caso aberto se algum desses dados estiver ausente."
+        }
+      ],
+      "images": []
+    },
+    {
+      "chapter_position": 2,
+      "position": 1,
+      "slug": "aplicar-contencao-proporcional",
+      "title": "Aplicar contenção proporcional",
+      "summary": "Conter um incidente fictício sem destruir evidências nem paralisar a cooperativa inteira.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "contencao-proporcional",
+          "title": "Contenção proporcional",
+          "body": "A contenção começa pelo menor isolamento capaz de interromper o avanço do incidente. Isolar a estação ou o segmento afetado costuma ser melhor do que desligar a cooperativa inteira."
+        },
+        {
+          "position": 2,
+          "anchor": "preservacao-de-evidencias",
+          "title": "Preservação de evidências",
+          "body": "Desligar ou apagar máquinas pode perder memória e registros valiosos. Preserve cópias e logs antes de reconstruir sistemas, seguindo a cadeia de custódia fictícia."
+        },
+        {
+          "position": 3,
+          "anchor": "ameacas-em-curso",
+          "title": "Ameaças em curso",
+          "body": "Quando o ataque está ativo, contenha sessões, tokens e credenciais expostas além dos equipamentos. Revogar e rotacionar acessos reduz a movimentação lateral.\n\nExercício — Uma estação emite tráfego incomum e o atendimento segue normal nas demais. Como limitar o impacto?\n\nComentário — Isole a estação da rede e preserve seus registros. Verifique se a mesma atividade aparece em outros equipamentos. Se uma sessão associada continuar ativa em outro local, revogue-a e reavalie o alcance da contenção."
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "section_anchor": "contencao-proporcional",
+          "asset": "demo-ilustracao-ipe",
+          "page_index": 14,
+          "alt_text": "Antes de liberar acesso, consulte o cadastro, confirme a identidade por outro canal e registre a decisão. Em um incidente, delimite o alcance, isole o que foi afetado e preserve os registros.",
+          "caption": "A segunda sequência mostra como iniciar a contenção."
+        }
+      ]
+    },
+    {
+      "chapter_position": 2,
+      "position": 2,
+      "slug": "comunicar-partes-interessadas",
+      "title": "Comunicar partes interessadas",
+      "summary": "Escalonamento, comunicados e registros durante um incidente na cooperativa Ipê.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "plano-de-comunicacao",
+          "title": "Plano de comunicação",
+          "body": "Na Ipê, a equipe de resposta recebe detalhes técnicos. A diretoria precisa conhecer o impacto nos serviços. As áreas jurídica e de privacidade avaliam as obrigações de comunicação. A equipe de atendimento usa o comunicado aprovado para orientar os associados."
+        },
+        {
+          "position": 2,
+          "anchor": "escalonamento",
+          "title": "Escalonamento e horários",
+          "body": "Incidentes graves ultrapassam o horário comercial. O acionamento segue a matriz de severidade e registra horário, destinatário e próxima atualização."
+        },
+        {
+          "position": 3,
+          "anchor": "mensagens-e-comunicados",
+          "title": "Mensagens e comunicados",
+          "body": "Comunicados externos passam pela comunicação autorizada. Não especule causas nem exponha dados pessoais; informe o que se sabe, o impacto conhecido e quando haverá nova atualização.\n\nExercício — O aplicativo está indisponível e a causa ainda é incerta. O que a equipe pode comunicar?\n\nComentário — Sugestão de aviso para aprovação da área responsável — Detectamos indisponibilidade no aplicativo às 14h. A equipe investiga a causa. O atendimento presencial segue disponível e daremos nova atualização às 14h30."
+        }
+      ],
+      "images": []
+    },
+    {
+      "chapter_position": 2,
+      "position": 3,
+      "slug": "preservar-continuidade",
+      "title": "Preservar continuidade",
+      "summary": "Restauração segura, prioridades e validação de serviços após um incidente fictício.",
+      "estimated_minutes": 4,
+      "sections": [
+        {
+          "position": 1,
+          "anchor": "prioridade-e-impacto",
+          "title": "Prioridade e impacto",
+          "body": "A Ipê prioriza serviços pelo impacto sobre os associados. Antes de restaurar o aplicativo de pagamentos, verifique se as dependências essenciais, como o serviço de identidade e o banco de dados, estão íntegras. Registre a ordem escolhida e o motivo."
+        },
+        {
+          "position": 2,
+          "anchor": "restauracao-segura",
+          "title": "Restauração segura",
+          "body": "Backups são validados em ambiente isolado antes de voltar à produção. Sistemas comprometidos podem ser reconstruídos do zero em vez de restaurados de cópias suspeitas."
+        },
+        {
+          "position": 3,
+          "anchor": "validacao-e-monitoramento",
+          "title": "Validação e monitoramento",
+          "body": "Declarar o serviço restaurado exige conferir integridade, reconciliar dados e manter monitoramento reforçado. O encerramento é decidido com o responsável do serviço.\n\nExercício — A página inicial voltou, mas os saldos ainda divergem. É seguro encerrar o incidente?\n\nComentário — Mantenha o serviço em validação. Compare os lançamentos com uma referência confiável, reconcilie as divergências e peça ao responsável que confirme a operação antes de comunicar a retomada."
+        }
+      ],
+      "images": []
+    }
+  ]
+}
