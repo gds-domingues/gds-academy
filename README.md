@@ -1,16 +1,41 @@
 <div align="center">
 
-<img src="docs/assets/gds-academy.png" width="100%" alt="GDS Academy — Estude o caso. Tome a decisão. Entenda o resultado.">
-
 # GDS Academy
 
-**Uma plataforma de estudo de segurança da informação para rodar no seu computador.**
+**Estude segurança da informação. Tome decisões. Entenda cada resultado.**
 
-[Começar com Docker](#começar-com-docker) · [Como funciona](#como-funciona) · [Content Studio](#content-studio) · [Arquitetura](#arquitetura) · [Revisão da API e interface](docs/revisao-vice.md) · [Desenvolvimento](#desenvolvimento)
+[**Baixar v0.3.0**](https://github.com/gds-domingues/gds-academy/releases/download/v0.3.0/gds-academy-0.3.0-github.zip) · [Instalar com Docker](#começar-com-docker) · [Como funciona](#como-funciona) · [Content Studio](#content-studio) · [Arquitetura](#arquitetura)
 
-`v0.2.0` &nbsp; `Português do Brasil` &nbsp; `Next.js` &nbsp; `Django REST` &nbsp; `Docker Compose`
+[![Painel da GDS Academy com a trilha de identidade e acesso, progresso e atalhos de estudo](docs/assets/painel-vice.png)](docs/assets/painel-vice.png)
+
+`Português do Brasil` &nbsp; `Next.js` &nbsp; `Django REST` &nbsp; `Docker Compose`
 
 </div>
+
+A GDS Academy roda no seu computador. Leia uma lição, resolva uma prova de 20 decisões e use os comentários de cada alternativa para montar sua próxima revisão. A demonstração traz **2 livros de exemplo, 4 capítulos, 6 lições e 80 questões fictícias**.
+
+## Novidades da v0.3.0
+
+O pôr do sol em pixel art, os tons de Miami Vice e as janelas inspiradas no Windows 95 dão uma nova cara à plataforma. O ciano destaca ações e o rosa marca o XP. No leitor, o fundo liso mantém o foco no conteúdo.
+
+| Onde | O que mudou |
+| --- | --- |
+| **Início** | Retome uma leitura ou uma prova antes de explorar os atalhos. A entrada ganhou um controle para exibir a senha e acesso direto à demonstração. |
+| **Trilha e leitor** | A matrícula atualiza a trilha. O leitor recupera a posição se uma seção mudar, permite consultar notas antigas e exibe ilustrações sem seção definida. |
+| **Provas** | Durante a gravação de uma resposta, a interface bloqueia novas escolhas. A entrega continua exigindo confirmação. |
+| **Desempenho** | A revisão passou de cinco consultas de dados para duas e o mapa, de cinco para três. A API busca apenas as dez provas mais recentes para o painel. |
+| **API** | Novos limites por conta e origem, controle de tamanho dos arquivos no Studio e conferência das regras de sessão das 50 operações documentadas. |
+
+[Ver a revisão da API e da interface](docs/revisao-vice.md) · [Consultar o histórico de versões](CHANGELOG.md) · [Abrir a release](https://github.com/gds-domingues/gds-academy/releases/tag/v0.3.0)
+
+<details>
+<summary><strong>Ver a nova tela de entrada</strong></summary>
+
+![Entrada com temas claro e escuro, formulário de acesso e demonstração da cooperativa Ipê](docs/assets/entrada-vice.png)
+
+</details>
+
+## Uma decisão para começar
 
 > [!TIP]
 > **Você atenderia a este pedido?**
@@ -30,11 +55,11 @@ Se ninguém atender no contato cadastrado, mantenha o pedido pendente e siga o p
 
 ## Começar com Docker
 
-A estreia inclui uma demonstração com **2 livros de exemplo, 4 capítulos, 6 lições e 80 questões fictícias**. O acervo privado de autor e os dados de alunos ficam fora desta distribuição.
+[Baixe o ZIP da v0.3.0](https://github.com/gds-domingues/gds-academy/releases/download/v0.3.0/gds-academy-0.3.0-github.zip) e extraia o conteúdo. A distribuição inclui o código-fonte, a documentação e os exemplos fictícios. O acervo privado e os dados de alunos ficam fora do pacote.
 
 Use Linux ou Ubuntu no WSL, Python 3.10+, Docker Engine com Buildx e Compose v2 com suporte a `--wait`. A primeira construção baixa imagens e dependências. No Windows, prefira clonar ou extrair o projeto no diretório pessoal do Ubuntu.
 
-Na raiz de uma cópia nova, execute no terminal Linux
+Para instalar a demonstração, abra o terminal Linux na pasta que contém `compose.yaml` e execute os comandos abaixo.
 
 ```sh
 python3 scripts/bootstrap.py --demo --project-name gds-academy
@@ -98,7 +123,7 @@ A aprovação exige **mais de 80%**. A API calcula a nota e só apresenta as jus
 
 Quem ensina pode preparar uma edição, conferir a origem de cada trecho e acompanhar as versões de uma questão. O autor cria o material. Um revisor independente resolve o item antes de conhecer a classificação proposta. O editor confere o parecer e as permissões para publicar no catálogo local.
 
-Para experimentar esses papéis, execute **uma única vez** na instalação de demonstração
+Para experimentar esses papéis, execute o comando abaixo **uma única vez** na instalação de demonstração.
 
 ```sh
 docker compose exec api python manage.py seed_studio
@@ -128,7 +153,7 @@ Na inicialização, `migrate` termina com código zero e os sete serviços perma
 | [infra](infra) | Imagens Docker, proxy e empacotamento |
 | [scripts](scripts) | Inicialização, testes, backup e recuperação |
 
-Com Python 3.13, uv, Node.js 24+ e pnpm 12.31.0, execute as verificações locais separadamente
+Com Python 3.13, uv, Node.js 24+ e pnpm 12.31.0, execute as verificações locais separadamente.
 
 ```sh
 python3 scripts/check.py web
@@ -142,6 +167,6 @@ Para testar com PostgreSQL ou executar um ensaio de recuperação, siga o [manua
 
 - [Instalação e cópia criptografada](docs/runbook/README.md#cópia-privada) · Preserve as chaves separadamente e teste a recuperação em volumes novos.
 - [Atualização e retorno](docs/runbook/atualizacao.md) · Confira a compatibilidade das migrações antes da troca de imagens.
-- [Notas da estreia](CHANGELOG.md) · Veja o que mudou na versão 0.2.0.
+- [Notas da versão](CHANGELOG.md) · Consulte as mudanças e as instruções de atualização da v0.3.0.
 
 Use somente dados fictícios na demonstração. A configuração padrão atende em HTTP local. Mantenha livros, bancos reais, credenciais, arquivos de ambiente e backups fora do Git.

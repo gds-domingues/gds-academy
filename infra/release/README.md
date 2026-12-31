@@ -1,4 +1,4 @@
-# GDS Academy · Docker 0.2.0
+# GDS Academy · Docker 0.3.0
 
 **Linux amd64** · **Execução local** · **Cinco imagens incluídas**
 

@@ -35,7 +35,7 @@ USER 10001:10001
 CMD ["python", "-m", "pytest", "-p", "no:cacheprovider"]
 
 FROM document-runtime AS runtime
-LABEL org.opencontainers.image.version="0.2.0"
+LABEL org.opencontainers.image.version="0.3.0"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

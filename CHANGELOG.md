@@ -1,6 +1,19 @@
-# GDS Academy · 0.2.0
+# GDS Academy · Histórico de versões
 
-## Estreia no GitHub
+## v0.3.0 · Nova experiência de estudo
+
+- Nova identidade visual em pixel art, temas claro e escuro, navegação responsiva e atalhos para retomar a atividade.
+- Correções na atualização da matrícula, leitura de títulos em Markdown, navegação entre seções e paginação das notas. O leitor também mostra imagens sem âncora na primeira seção.
+- Bloqueio de ações repetidas durante a gravação de respostas e correção do indicador de XP no nível máximo.
+- Carregamento sob demanda das atividades, menos consultas no mapa e na revisão, histórico paginado e totais calculados no banco.
+- Limites separados para login, visitante, verificação pública e contas autenticadas. O proxy limita o corpo das requisições da API a 5 MiB. O Studio verifica o tamanho antes de decodificar os arquivos.
+- [Matriz da revisão](docs/revisao-vice.md) com as dez categorias do OWASP API Security Top 10 e instruções para reproduzir as verificações.
+
+### Atualizar da v0.2.0
+
+Faça uma [cópia de segurança](docs/runbook/README.md#cópia-privada). Atualize o código mantendo o nome do projeto Compose, o ambiente, os segredos e os volumes da instalação. Execute `docker compose up -d --build --wait --wait-timeout 240` e depois `python3 scripts/smoke.py`. Não é necessário recarregar os exemplos para aplicar as mudanças visuais.
+
+## v0.2.0 · Estreia no GitHub
 
 A primeira distribuição do código inclui a demonstração da cooperativa Ipê. O fluxo começa com uma ligação sobre perda de celular e leva o aluno a verificar a identidade, registrar uma decisão e entender o que deixou de conferir.
 
